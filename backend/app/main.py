@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api import auth, health
+from app.api import auth, health, organizations
 
 app = FastAPI(
     title="EnterpriseIQ",
@@ -9,5 +9,5 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
 )
 
-app.include_router(health.router, prefix="/api/v1")
-app.include_router(auth.router, prefix="/api/v1")
+for router in (health.router, auth.router, organizations.router):
+    app.include_router(router, prefix="/api/v1")

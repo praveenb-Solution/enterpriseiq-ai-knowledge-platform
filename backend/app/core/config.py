@@ -18,6 +18,8 @@ class Settings(BaseSettings):
 
     jwt_secret: str = Field(min_length=32)
     access_token_minutes: int = 15
+    refresh_token_days: int = 7
+    cookie_secure: bool = False
 
     @property
     def database_url(self) -> URL:

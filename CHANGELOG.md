@@ -5,6 +5,7 @@
 ### Phase 3: Authentication and authorization (in progress)
 
 - Added registration, sign-in, password hashing and access tokens
+- Added rotating refresh tokens, sign-out and organization role checks
 
 ### Phase 2: Database and data models
 

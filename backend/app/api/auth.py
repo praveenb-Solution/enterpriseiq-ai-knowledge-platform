@@ -1,16 +1,33 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Cookie, Depends, HTTPException, Response
 from fastapi.security import OAuth2PasswordRequestForm
 
+from app.core.config import settings
 from app.core.database import Database
 from app.models import User
 from app.schemas.auth import ProfileResponse, RegisterRequest, TokenResponse
 from app.security.current_user import CurrentUser
 from app.security.tokens import create_access_token
-from app.services import accounts
+from app.services import accounts, sessions
 
 router = APIRouter(prefix="/auth", tags=["sign-in"])
+
+COOKIE_NAME = "eiq_refresh"
+COOKIE_PATH = "/api/v1/auth"
+RefreshCookie = Annotated[str | None, Cookie(alias=COOKIE_NAME, include_in_schema=False)]
+
+
+def set_refresh_cookie(response: Response, token: str) -> None:
+    response.set_cookie(
+        COOKIE_NAME,
+        token,
+        max_age=settings.refresh_token_days * 24 * 3600,
+        path=COOKIE_PATH,
+        httponly=True,  # JavaScript cannot read it
+        secure=settings.cookie_secure,  # sent only over https when true
+        samesite="strict",  # other websites cannot use it
+    )
 
 
 def profile(db: Database, user: User) -> ProfileResponse:
@@ -33,12 +50,33 @@ def register(data: RegisterRequest, db: Database) -> ProfileResponse:
 
 
 @router.post("/login")
-def login(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: Database) -> TokenResponse:
+def login(
+    form: Annotated[OAuth2PasswordRequestForm, Depends()], db: Database, response: Response
+) -> TokenResponse:
     """Put the email address in the "username" field."""
     user = accounts.authenticate(db, form.username, form.password)
     if user is None:
         raise HTTPException(401, "Wrong email or password.")
+    set_refresh_cookie(response, sessions.start(db, user))
     return TokenResponse(access_token=create_access_token(user.id))
+
+
+@router.post("/refresh")
+def refresh(db: Database, response: Response, token: RefreshCookie = None) -> TokenResponse:
+    """Get a new access token without typing the password again."""
+    result = sessions.refresh(db, token) if token else None
+    if result is None:
+        raise HTTPException(401, "Please sign in.")
+    user, new_token = result
+    set_refresh_cookie(response, new_token)
+    return TokenResponse(access_token=create_access_token(user.id))
+
+
+@router.post("/logout", status_code=204)
+def logout(db: Database, response: Response, token: RefreshCookie = None) -> None:
+    if token:
+        sessions.end(db, token)
+    response.delete_cookie(COOKIE_NAME, path=COOKIE_PATH)
 
 
 @router.get("/me")
