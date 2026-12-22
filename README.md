@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 1 in progress. The API and the first web page run.
+**Status:** Phase 1 of 13 is complete. The API and the first web page run, and the design is documented.
 
 ## Overview
 
@@ -20,7 +20,7 @@ Employees lose time searching policies, PDFs and shared folders. General AI tool
 ## Progress
 
 - [x] Phase 0: Environment and repository
-- [ ] Phase 1: Architecture and foundation
+- [x] Phase 1: Architecture and foundation
 - [ ] Phase 2: Database and data models
 - [ ] Phase 3: Authentication and authorization
 - [ ] Phase 4: Multi-tenant organizations
@@ -55,7 +55,19 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 
 ## Architecture
 
-The architecture and its diagram are Phase 1.
+This is the planned design. The website and API exist today.
+
+```mermaid
+flowchart LR
+    U[Person in a browser] --> W[React website]
+    W --> A[FastAPI application]
+    A --> D[(PostgreSQL with pgvector)]
+    A --> F[Uploaded files]
+    A --> E[Sentence Transformers: text to vectors]
+    A --> O[Ollama: local AI model]
+```
+
+Read the [full architecture](docs/architecture/system-architecture.md) and the [reasons behind each decision](docs/decisions).
 
 ## System requirements
 
@@ -75,7 +87,7 @@ pip install -r requirements-dev.txt
 uvicorn app.main:app --reload
 ```
 
-Open http://localhost:8000/api/docs. Run the tests with `python -m pytest`.
+Open http://localhost:8000/api/docs. Run the tests with `python -m pytest`, and check the code with `ruff check .`.
 
 In a second terminal, start the website:
 

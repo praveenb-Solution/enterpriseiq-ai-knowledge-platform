@@ -1,0 +1,83 @@
+# System architecture
+
+This is the design for the finished product. The README lists which parts exist today.
+
+## The main parts
+
+```mermaid
+flowchart LR
+    U[Person in a browser] --> W[React website]
+    W --> A[FastAPI application]
+    A --> D[(PostgreSQL with pgvector)]
+    A --> F[Uploaded files]
+    A --> E[Sentence Transformers: text to vectors]
+    A --> O[Ollama: local AI model]
+```
+
+Only the API talks to the database, files and AI model. The website never does.
+
+## How a question is answered
+
+```mermaid
+flowchart TD
+    Q[Question] --> S[Check sign-in and organization]
+    S --> V[Turn the question into a vector]
+    V --> R[Search only passages this person may read]
+    R --> C{Enough evidence?}
+    C -- No --> N[Say there is not enough information]
+    C -- Yes --> L[Ask the local model, using only those passages]
+    L --> K{Do the citations match real passages?}
+    K -- No --> N
+    K -- Yes --> P[Show the answer and its sources]
+```
+
+## How a document is processed
+
+```mermaid
+stateDiagram-v2
+    [*] --> uploaded: type and size are valid
+    uploaded --> processing
+    processing --> ready: text, passages and vectors saved
+    processing --> failed: error saved and shown
+    failed --> processing: person tries again
+    ready --> [*]
+```
+
+A duplicate upload is found by its SHA-256 fingerprint. Processing a document again replaces its passages, so nothing is stored twice.
+
+## Data
+
+```mermaid
+erDiagram
+    ORGANIZATIONS ||--o{ MEMBERSHIPS : has
+    USERS ||--o{ MEMBERSHIPS : has
+    ORGANIZATIONS ||--o{ DOCUMENTS : owns
+    DOCUMENTS ||--o{ DOCUMENT_PERMISSIONS : allows
+    USERS ||--o{ DOCUMENT_PERMISSIONS : receives
+    DOCUMENTS ||--o{ DOCUMENT_CHUNKS : contains
+    ORGANIZATIONS ||--o{ CONVERSATIONS : owns
+    USERS ||--o{ CONVERSATIONS : starts
+    CONVERSATIONS ||--o{ MESSAGES : contains
+    ORGANIZATIONS ||--o{ AUDIT_LOGS : records
+```
+
+A person can belong to several organizations, with a different role in each.
+
+## Roles
+
+| Role | Can do |
+| --- | --- |
+| Super Admin | Create and manage organizations. Cannot read their documents |
+| Organization Admin | Manage people, documents and settings in one organization |
+| Member | Ask questions and use the documents they may read |
+
+## API groups
+
+| Address | Purpose | Phase |
+| --- | --- | --- |
+| `/api/v1/health` | Is the API running? | 1 |
+| `/api/v1/auth` | Register, sign in, refresh, sign out | 3 |
+| `/api/v1/organizations` | Organizations and members | 4 |
+| `/api/v1/documents` | Upload, list, delete, process again | 5 |
+| `/api/v1/chat`, `/api/v1/conversations` | Questions and history | 7 |
+| `/api/v1/analytics` | Admin dashboard numbers | 10 |
