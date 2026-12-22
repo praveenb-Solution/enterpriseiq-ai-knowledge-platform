@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Phase 3: Authentication and authorization (in progress)
+
+- Added registration, sign-in, password hashing and access tokens
+
 ### Phase 2: Database and data models
 
 - Added PostgreSQL with pgvector, SQLAlchemy and a readiness check
