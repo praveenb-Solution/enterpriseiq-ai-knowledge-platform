@@ -21,6 +21,12 @@ class Settings(BaseSettings):
     refresh_token_days: int = 7
     cookie_secure: bool = False
 
+    storage_folder: Path = PROJECT_ROOT / "storage"
+    max_upload_mb: int = 20
+    max_documents: int = 500  # for each organization
+    chunk_size: int = 800  # characters
+    chunk_overlap: int = 120
+
     @property
     def database_url(self) -> URL:
         return URL.create(

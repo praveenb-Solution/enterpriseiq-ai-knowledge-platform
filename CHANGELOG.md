@@ -5,6 +5,7 @@
 ### Phase 5: Document ingestion (in progress)
 
 - Added text extraction, text cleaning, splitting into passages and sample documents
+- Added document upload, permissions, background processing, retry, download and delete
 
 ### Phase 4: Multi-tenant organizations
 

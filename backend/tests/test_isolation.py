@@ -30,13 +30,13 @@ def companies(client):
 
 def call(client, method, path, organization_id, headers=None):
     path = path.replace("{organization_id}", organization_id)
-    for name in ("{user_id}", "{invitation_id}"):
+    for name in ("{user_id}", "{invitation_id}", "{document_id}"):
         path = path.replace(name, str(uuid.uuid4()))
     return client.request(method, path, headers=headers)
 
 
 def test_the_list_of_endpoints_is_not_empty():
-    assert len(ENDPOINTS) >= 7
+    assert len(ENDPOINTS) >= 14
 
 
 @pytest.mark.parametrize("method, path", ENDPOINTS)

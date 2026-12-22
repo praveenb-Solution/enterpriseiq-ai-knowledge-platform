@@ -1,15 +1,35 @@
-from fastapi import FastAPI
+import logging
+from contextlib import asynccontextmanager
 
-from app.api import auth, health, invitations, organizations
+from fastapi import FastAPI
+from sqlalchemy.exc import SQLAlchemyError
+
+from app.api import auth, documents, health, invitations, organizations
+from app.core.database import SessionLocal
 from app.core.errors import Problem, show_problem
+from app.ingestion.process import mark_interrupted
+
+log = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        with SessionLocal() as db:
+            mark_interrupted(db)
+    except SQLAlchemyError:
+        log.exception("The database was not available at startup")
+    yield
+
 
 app = FastAPI(
     title="EnterpriseIQ",
     version="0.1.0",
     docs_url="/api/docs",
     openapi_url="/api/openapi.json",
+    lifespan=lifespan,
 )
 app.add_exception_handler(Problem, show_problem)
 
-for router in (health.router, auth.router, organizations.router, invitations.router):
-    app.include_router(router, prefix="/api/v1")
+for module in (health, auth, organizations, documents, invitations):
+    app.include_router(module.router, prefix="/api/v1")

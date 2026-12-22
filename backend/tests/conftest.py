@@ -48,13 +48,18 @@ def db():
 
 
 @pytest.fixture
-def client(db):
+def client(db, tmp_path, monkeypatch):
     """Calls the API, using the same test database session."""
+    from contextlib import nullcontext
+
     from fastapi.testclient import TestClient
 
-    from app.core.database import get_db
+    from app.core.config import settings
+    from app.core.database import get_db, get_session_factory
     from app.main import app
 
+    monkeypatch.setattr(settings, "storage_folder", tmp_path)
     app.dependency_overrides[get_db] = lambda: db
+    app.dependency_overrides[get_session_factory] = lambda: lambda: nullcontext(db)
     yield TestClient(app)
     app.dependency_overrides.clear()

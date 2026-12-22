@@ -2,11 +2,11 @@
 
 import uuid
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import Problem
-from app.models import Membership, Organization
+from app.models import Document, DocumentPermission, Membership, Organization
 
 
 def _get_locked(db: Session, organization_id: uuid.UUID, user_id: uuid.UUID) -> Membership:
@@ -45,5 +45,12 @@ def change_role(db: Session, organization_id: uuid.UUID, user_id: uuid.UUID, rol
 def remove(db: Session, organization_id: uuid.UUID, user_id: uuid.UUID) -> None:
     membership = _get_locked(db, organization_id, user_id)
     _keep_one_admin(db, membership)
+    # Otherwise, someone who is invited again later would get their old documents back.
+    theirs = select(Document.id).where(Document.organization_id == organization_id)
+    db.execute(
+        delete(DocumentPermission).where(
+            DocumentPermission.user_id == user_id, DocumentPermission.document_id.in_(theirs)
+        )
+    )
     db.delete(membership)
     db.commit()

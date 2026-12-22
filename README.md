@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 5 in progress. The backend can read PDF, Word and text files and split them into passages. Uploading comes next.
+**Status:** Phase 5 in progress. Admins can upload, share and process documents through the API. The Documents page comes next.
 
 ## Overview
 
@@ -42,6 +42,8 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - Automatic API documentation at `/api/docs`
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
+- Document upload with processing status, retry, download and delete, through the API
+- Document permissions: admins only, chosen people, or the whole organization
 - Text extraction from PDF, DOCX and TXT, with page numbers and clear errors for damaged, locked or empty files
 - People page: invitations by one-time link, role changes and removing people
 - Switching between organizations, with a different role in each
@@ -125,7 +127,7 @@ Each section is written in the phase that builds it: API in Phase 1, database in
 
 ## Known limitations
 
-Invitation links must be sent by hand, because the app does not send email. The Super Admin role has no features yet. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. Documents cannot be uploaded yet, and scanned pages are not supported. There is no AI yet.
+Invitation links must be sent by hand, because the app does not send email. The Super Admin role has no features yet. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. Documents can be managed only through the API. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. There is no AI yet.
 
 ## Contributing
 

@@ -20,4 +20,10 @@ def get_db() -> Iterator[Session]:
         yield session
 
 
+def get_session_factory() -> sessionmaker:
+    """For work that continues after the reply was sent, and needs its own session."""
+    return SessionLocal
+
+
+SessionFactory = Annotated[sessionmaker, Depends(get_session_factory)]
 Database = Annotated[Session, Depends(get_db)]
