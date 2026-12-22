@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Phase 4: Multi-tenant organizations (in progress)
+
+- Added invitations, member management and organization isolation tests
+
 ### Phase 3: Authentication and authorization
 
 - Added registration, sign-in, password hashing and access tokens

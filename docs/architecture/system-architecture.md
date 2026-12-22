@@ -51,6 +51,7 @@ A duplicate upload is found by its SHA-256 fingerprint. Processing a document ag
 erDiagram
     ORGANIZATIONS ||--o{ MEMBERSHIPS : has
     USERS ||--o{ MEMBERSHIPS : has
+    ORGANIZATIONS ||--o{ INVITATIONS : sends
     USERS ||--o{ REFRESH_TOKENS : "stays signed in with"
     ORGANIZATIONS ||--o{ DOCUMENTS : owns
     DOCUMENTS ||--o{ DOCUMENT_PERMISSIONS : allows

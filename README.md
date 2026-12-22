@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 3 of 13 is complete. People can register, sign in and sign out on the website. Managing organizations comes next.
+**Status:** Phase 4 in progress. Admins can invite and manage people through the API. The pages for it come next.
 
 ## Overview
 
@@ -42,6 +42,8 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - Automatic API documentation at `/api/docs`
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
+- Invitations by one-time link, role changes and removing people, through the API
+- Tests that check every organization endpoint against people from another organization
 - Registration, sign-in and dashboard pages
 - Registration and sign-in through the API, with Argon2 password hashes and 15-minute access tokens
 - Sessions that last up to 7 days, with refresh tokens that work once and sign-out
@@ -121,7 +123,7 @@ Each section is written in the phase that builds it: API in Phase 1, database in
 
 ## Known limitations
 
-The dashboard only shows your organizations. Admins cannot add members yet, forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. There is no AI yet.
+People can be managed only through the API, and invitation links must be sent by hand because no email is sent. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. There is no AI yet.
 
 ## Contributing
 
