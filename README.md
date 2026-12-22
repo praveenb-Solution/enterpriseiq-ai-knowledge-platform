@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 1 in progress. The API starts and answers a health check.
+**Status:** Phase 1 in progress. The API and the first web page run.
 
 ## Overview
 
@@ -40,6 +40,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 
 - REST API with a health check at `/api/v1/health`
 - Automatic API documentation at `/api/docs`
+- Landing page that shows whether the API is running, in light and dark themes
 
 ## Technology stack (planned)
 
@@ -76,13 +77,23 @@ uvicorn app.main:app --reload
 
 Open http://localhost:8000/api/docs. Run the tests with `python -m pytest`.
 
+In a second terminal, start the website:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Check the code with `npm test`, `npm run lint` and `npm run build`.
+
 ## API, database, testing, security, screenshots and demo
 
 Each section is written in the phase that builds it: API in Phase 1, database in Phase 2, security from Phase 3, screenshots from Phase 8 and the demo in Phase 13.
 
 ## Known limitations
 
-The API has only a health check. There is no website, database or AI yet.
+The API has only a health check, and the website has only a landing page. There is no database, sign-in or AI yet.
 
 ## Contributing
 
