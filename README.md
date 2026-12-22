@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 0 of 13. The repository is set up. There is no application to run yet.
+**Status:** Phase 1 in progress. The API starts and answers a health check.
 
 ## Overview
 
@@ -38,7 +38,8 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 
 ## Features implemented
 
-None yet.
+- REST API with a health check at `/api/v1/health`
+- Automatic API documentation at `/api/docs`
 
 ## Technology stack (planned)
 
@@ -65,7 +66,15 @@ bash infrastructure/scripts/check_env.sh
 
 ## Installation, configuration and running locally
 
-Added as each part is built. Settings will be documented in [.env.example](.env.example).
+```bash
+cd backend
+python3.13 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+uvicorn app.main:app --reload
+```
+
+Open http://localhost:8000/api/docs. Run the tests with `python -m pytest`.
 
 ## API, database, testing, security, screenshots and demo
 
@@ -73,7 +82,7 @@ Each section is written in the phase that builds it: API in Phase 1, database in
 
 ## Known limitations
 
-There is no working application yet.
+The API has only a health check. There is no website, database or AI yet.
 
 ## Contributing
 
