@@ -1,0 +1,47 @@
+"""Runs all tests in a separate database, so your real data is never touched."""
+
+import os
+from pathlib import Path
+
+import psycopg
+import pytest
+from alembic import command
+from alembic.config import Config
+from dotenv import dotenv_values
+
+env = {**dotenv_values(Path(__file__).parents[2] / ".env"), **os.environ}
+TEST_DATABASE = env["POSTGRES_DB"].removesuffix("_test") + "_test"
+os.environ["POSTGRES_DB"] = TEST_DATABASE
+
+from app.core.database import engine  # noqa: E402
+
+ALEMBIC = Config(Path(__file__).parents[1] / "alembic.ini")
+
+
+@pytest.fixture(scope="session", autouse=True)
+def test_database():
+    with psycopg.connect(
+        host=env.get("POSTGRES_HOST", "localhost"),
+        port=env.get("POSTGRES_PORT", "5433"),
+        user=env["POSTGRES_USER"],
+        password=env["POSTGRES_PASSWORD"],
+        dbname="postgres",
+        autocommit=True,
+    ) as connection:
+        connection.execute(f'DROP DATABASE IF EXISTS "{TEST_DATABASE}" WITH (FORCE)')
+        connection.execute(f'CREATE DATABASE "{TEST_DATABASE}"')
+    command.upgrade(ALEMBIC, "head")
+    yield
+    engine.dispose()
+
+
+@pytest.fixture
+def db():
+    """A database session whose changes are undone after each test."""
+    from sqlalchemy.orm import Session
+
+    with engine.connect() as connection:
+        transaction = connection.begin()
+        with Session(connection, join_transaction_mode="create_savepoint") as session:
+            yield session
+        transaction.rollback()

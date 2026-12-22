@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 2 in progress. The API connects to a PostgreSQL database. Tables come next.
+**Status:** Phase 2 of 13 is complete. The database has its tables. Registration and sign-in come next.
 
 ## Overview
 
@@ -21,7 +21,7 @@ Employees lose time searching policies, PDFs and shared folders. General AI tool
 
 - [x] Phase 0: Environment and repository
 - [x] Phase 1: Architecture and foundation
-- [ ] Phase 2: Database and data models
+- [x] Phase 2: Database and data models
 - [ ] Phase 3: Authentication and authorization
 - [ ] Phase 4: Multi-tenant organizations
 - [ ] Phase 5: Document ingestion
@@ -41,6 +41,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - REST API with a health check at `/api/v1/health`
 - Automatic API documentation at `/api/docs`
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
+- Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
 - Landing page that shows whether the API is running, in light and dark themes
 
 ## Technology stack (planned)
@@ -94,10 +95,11 @@ cd backend
 python3.13 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
+alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
-Open http://localhost:8000/api/docs. Run the tests with `python -m pytest`, and check the code with `ruff check .`.
+Open http://localhost:8000/api/docs. `alembic upgrade head` creates or updates the tables. Run the tests with `python -m pytest`, which uses a separate test database, and check the code with `ruff check .`.
 
 In a second terminal, start the website:
 
@@ -115,7 +117,7 @@ Each section is written in the phase that builds it: API in Phase 1, database in
 
 ## Known limitations
 
-The API has only a health check, and the website has only a landing page. The database has no tables yet. There is no sign-in or AI yet.
+The API has only a health check, and the website has only a landing page. The tables exist, but nothing uses them yet. There is no sign-in or AI yet.
 
 ## Contributing
 

@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-### Phase 2: Database (in progress)
+### Phase 2: Database and data models
 
 - Added PostgreSQL with pgvector, SQLAlchemy and a readiness check
+- Added nine tables, Alembic migrations and tests in a separate database
 
 ### Phase 1: Architecture and foundation
 
