@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-### Phase 4: Multi-tenant organizations (in progress)
+### Phase 4: Multi-tenant organizations
 
 - Added invitations, member management and organization isolation tests
+- Added the People page, invitation page and organization switching
 
 ### Phase 3: Authentication and authorization
 

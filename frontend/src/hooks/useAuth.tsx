@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { api, onSessionEnded, postJson, refreshSession, setAccessToken } from "../services/api";
+import { queryClient } from "../services/queryClient";
 import type { Registration, User } from "../types/auth";
 
 type Auth = {
@@ -7,6 +8,7 @@ type Auth = {
   signIn: (email: string, password: string) => Promise<void>;
   register: (details: Registration) => Promise<void>;
   signOut: () => Promise<void>;
+  reloadUser: () => Promise<User>; // after joining or leaving an organization
 };
 
 const AuthContext = createContext<Auth | null>(null);
@@ -37,10 +39,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   async function signOut() {
     await api("/auth/logout", { method: "POST" });
     setAccessToken(null);
+    queryClient.clear(); // the next person must not see this person's data
     setUser(null);
   }
 
-  return <AuthContext value={{ user, signIn, register, signOut }}>{children}</AuthContext>;
+  async function reloadUser() {
+    const fresh = await api<User>("/auth/me");
+    setUser(fresh);
+    return fresh;
+  }
+
+  return <AuthContext value={{ user, signIn, register, signOut, reloadUser }}>{children}</AuthContext>;
 }
 
 export function useAuth(): Auth {

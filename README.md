@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 4 in progress. Admins can invite and manage people through the API. The pages for it come next.
+**Status:** Phase 4 of 13 is complete. Organizations are separate, and admins manage their own people. Document upload comes next.
 
 ## Overview
 
@@ -23,7 +23,7 @@ Employees lose time searching policies, PDFs and shared folders. General AI tool
 - [x] Phase 1: Architecture and foundation
 - [x] Phase 2: Database and data models
 - [x] Phase 3: Authentication and authorization
-- [ ] Phase 4: Multi-tenant organizations
+- [x] Phase 4: Multi-tenant organizations
 - [ ] Phase 5: Document ingestion
 - [ ] Phase 6: Embeddings and vector search
 - [ ] Phase 7: RAG with a local model
@@ -42,9 +42,10 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - Automatic API documentation at `/api/docs`
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
-- Invitations by one-time link, role changes and removing people, through the API
+- People page: invitations by one-time link, role changes and removing people
+- Switching between organizations, with a different role in each
 - Tests that check every organization endpoint against people from another organization
-- Registration, sign-in and dashboard pages
+- Registration and sign-in pages
 - Registration and sign-in through the API, with Argon2 password hashes and 15-minute access tokens
 - Sessions that last up to 7 days, with refresh tokens that work once and sign-out
 - Role checks: admins can list members, members cannot, and outsiders see nothing
@@ -123,7 +124,7 @@ Each section is written in the phase that builds it: API in Phase 1, database in
 
 ## Known limitations
 
-People can be managed only through the API, and invitation links must be sent by hand because no email is sent. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. There is no AI yet.
+Invitation links must be sent by hand, because the app does not send email. The Super Admin role has no features yet. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. There is no AI yet.
 
 ## Contributing
 
