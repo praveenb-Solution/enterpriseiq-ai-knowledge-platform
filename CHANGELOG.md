@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Phase 5: Document ingestion (in progress)
+
+- Added text extraction, text cleaning, splitting into passages and sample documents
+
 ### Phase 4: Multi-tenant organizations
 
 - Added invitations, member management and organization isolation tests
