@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Phase 2: Database (in progress)
+
+- Added PostgreSQL with pgvector, SQLAlchemy and a readiness check
+
 ### Phase 1: Architecture and foundation
 
 - Added the FastAPI application, health check and first tests

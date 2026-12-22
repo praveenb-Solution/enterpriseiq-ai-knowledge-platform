@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 1 of 13 is complete. The API and the first web page run, and the design is documented.
+**Status:** Phase 2 in progress. The API connects to a PostgreSQL database. Tables come next.
 
 ## Overview
 
@@ -40,6 +40,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 
 - REST API with a health check at `/api/v1/health`
 - Automatic API documentation at `/api/docs`
+- PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Landing page that shows whether the API is running, in light and dark themes
 
 ## Technology stack (planned)
@@ -79,6 +80,15 @@ bash infrastructure/scripts/check_env.sh
 
 ## Installation, configuration and running locally
 
+1. Copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` to a long random value.
+2. Open Docker Desktop and start the database from the main folder:
+
+```bash
+docker compose up -d --wait
+```
+
+3. Start the API:
+
 ```bash
 cd backend
 python3.13 -m venv .venv
@@ -105,7 +115,7 @@ Each section is written in the phase that builds it: API in Phase 1, database in
 
 ## Known limitations
 
-The API has only a health check, and the website has only a landing page. There is no database, sign-in or AI yet.
+The API has only a health check, and the website has only a landing page. The database has no tables yet. There is no sign-in or AI yet.
 
 ## Contributing
 
