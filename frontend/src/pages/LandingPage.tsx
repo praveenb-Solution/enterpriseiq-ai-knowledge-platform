@@ -1,4 +1,5 @@
 import { FileText, LockKeyhole, SearchX } from "lucide-react";
+import { Link } from "react-router";
 import ApiStatus from "../components/ApiStatus";
 
 const PROMISES = [
@@ -9,7 +10,7 @@ const PROMISES = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div>
       <header className="border-b border-slate-200 dark:border-slate-800">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <span className="text-lg font-semibold text-brand dark:text-brand-light">EnterpriseIQ</span>
@@ -22,9 +23,17 @@ export default function LandingPage() {
           Ask your company's documents, and check the answer
         </h1>
         <p className="mt-6 max-w-xl text-lg text-slate-600 dark:text-slate-400">
-          A secure knowledge assistant for organizations. This version is in development, so sign-in and
-          questions are not available yet.
+          A secure knowledge assistant for organizations. This version is in development. You can create
+          an account, but you can't ask questions yet.
         </p>
+        <div className="mt-8 flex flex-wrap items-center gap-6">
+          <Link to="/register" className="rounded-md bg-brand px-5 py-2.5 font-medium text-white hover:brightness-110">
+            Create an account
+          </Link>
+          <Link to="/sign-in" className="font-medium text-brand underline dark:text-brand-light">
+            Sign in
+          </Link>
+        </div>
 
         <ul className="mt-16 grid gap-10 border-t border-slate-200 pt-10 sm:grid-cols-3 dark:border-slate-800">
           {PROMISES.map(({ Icon, title, text }) => (
