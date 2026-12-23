@@ -1,3 +1,7 @@
+import math
+import re
+from zlib import crc32
+
 PASSWORD = "correct horse battery"
 
 
@@ -20,3 +24,15 @@ def sign_in(client, name):
     reply = client.post("/api/v1/auth/login", data=form)
     assert reply.status_code == 200, reply.text
     return {"Authorization": f"Bearer {reply.json()['access_token']}"}
+
+
+def pretend_embed(texts):
+    """A fast stand-in for the real model: texts that share words get similar vectors."""
+    vectors = []
+    for text in texts:
+        vector = [0.0] * 384
+        for word in re.findall(r"\w+", text.lower()):
+            vector[crc32(word.encode()) % 384] += 1.0
+        length = math.hypot(*vector) or 1.0
+        vectors.append([number / length for number in vector])
+    return vectors

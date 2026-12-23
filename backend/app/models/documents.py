@@ -31,6 +31,8 @@ class Document(Base):
     status: Mapped[str] = mapped_column(String(20), default="uploaded")
     error_message: Mapped[str | None] = mapped_column(Text)
     visibility: Mapped[str] = mapped_column(String(20), default="restricted")
+    # Vectors from different models cannot be compared, so remember which one was used.
+    embedding_model: Mapped[str | None] = mapped_column(String(200))
     created_at: Mapped[CreatedAt]
 
 

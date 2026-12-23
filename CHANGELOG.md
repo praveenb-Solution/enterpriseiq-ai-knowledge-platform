@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Phase 6: Embeddings and vector search (in progress)
+
+- Added a local embedding model, a vector for each passage and a script to update old documents
+
 ### Phase 5: Document ingestion
 
 - Added text extraction, text cleaning, splitting into passages and sample documents

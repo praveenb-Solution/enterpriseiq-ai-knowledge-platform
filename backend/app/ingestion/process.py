@@ -15,6 +15,7 @@ from app.core.config import settings
 from app.ingestion.chunk import split_document
 from app.ingestion.extract import UnreadableDocument, extract
 from app.models import Document, DocumentChunk
+from app.rag import embeddings
 
 log = logging.getLogger(__name__)
 
@@ -26,17 +27,19 @@ def process_document(document_id: uuid.UUID, session_factory: sessionmaker) -> N
         try:
             pages = extract(storage.path_of(document_id).read_bytes())
             chunks = split_document(pages, settings.chunk_size, settings.chunk_overlap)
+            vectors = embeddings.embed([chunk.content for chunk in chunks])
             rows = [
                 DocumentChunk(
                     document_id=document_id,
                     position=chunk.position,
                     page_number=chunk.page_number,
                     content=chunk.content,
+                    embedding=vector,
                 )
-                for chunk in chunks
+                for chunk, vector in zip(chunks, vectors, strict=True)
             ]
             _finish(db, document_id, "ready", rows=rows)
-        except UnreadableDocument as problem:
+        except (UnreadableDocument, embeddings.ModelUnavailable) as problem:
             _finish(db, document_id, "failed", str(problem))
         except Exception:
             log.exception("Processing failed for document %s", document_id)
@@ -70,6 +73,7 @@ def _finish(
     db.add_all(rows or [])
     document.status = status
     document.error_message = message
+    document.embedding_model = settings.embedding_model if rows else None
     db.commit()
 
 

@@ -57,8 +57,11 @@ def client(db, tmp_path, monkeypatch):
     from app.core.config import settings
     from app.core.database import get_db, get_session_factory
     from app.main import app
+    from app.rag import embeddings
+    from tests.helpers import pretend_embed
 
     monkeypatch.setattr(settings, "storage_folder", tmp_path)
+    monkeypatch.setattr(embeddings, "embed", pretend_embed)
     app.dependency_overrides[get_db] = lambda: db
     app.dependency_overrides[get_session_factory] = lambda: lambda: nullcontext(db)
     yield TestClient(app)

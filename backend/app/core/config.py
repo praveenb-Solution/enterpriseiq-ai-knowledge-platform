@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     chunk_size: int = 800  # characters
     chunk_overlap: int = 120
 
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    models_folder: Path = PROJECT_ROOT / "models_cache"
+
     @property
     def database_url(self) -> URL:
         return URL.create(
