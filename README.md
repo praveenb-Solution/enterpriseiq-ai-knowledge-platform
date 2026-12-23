@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 6 in progress. Each passage of a document is saved with a vector that describes its meaning. Searching comes next.
+**Status:** Phase 6 in progress. The API can search documents by meaning. Measuring the search quality comes next.
 
 ## Overview
 
@@ -42,6 +42,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - Automatic API documentation at `/api/docs`
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
+- Search by meaning through the API, limited to the documents each person may read
 - A vector for each passage, made on this computer by a local model
 - Documents page: drag and drop upload, live processing status, search by file name and sharing
 - Document details with download, processing again and delete
@@ -130,7 +131,7 @@ Each section is written in the phase that builds it: API in Phase 1, database in
 
 ## Known limitations
 
-Invitation links must be sent by hand, because the app does not send email. The Super Admin role has no features yet. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Searching and answers do not exist yet.
+Invitation links must be sent by hand, because the app does not send email. The Super Admin role has no features yet. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Searching works only through the API, and its quality has not been measured yet. There are no AI answers yet.
 
 ## Contributing
 

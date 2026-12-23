@@ -5,6 +5,8 @@
 ### Phase 6: Embeddings and vector search (in progress)
 
 - Added a local embedding model, a vector for each passage and a script to update old documents
+- Added search by meaning, with permissions checked inside the database query
+- Fixed the search model contacting huggingface.co while loading, and added a script that checks it
 
 ### Phase 5: Document ingestion
 
