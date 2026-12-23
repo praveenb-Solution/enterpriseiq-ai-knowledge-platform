@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 7 in progress. The API answers questions with a local AI model and shows its sources. Measuring the answers comes next.
+**Status:** Phase 7 in progress. The API answers questions with a local AI model and shows its sources, and a test set measures the answers.
 
 ## Overview
 
@@ -43,6 +43,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
 - Answers from a local AI model through the API, with sources checked by the program and a refusal when the passages hold no answer
+- An answer quality test with 45 questions that compares models ([results](docs/evaluation/answer-results.md))
 - A search quality test with nine invented documents: for 34 of 37 questions, the right passage was in the top three ([results](docs/evaluation/retrieval-results.md))
 - Search by meaning through the API, limited to the documents each person may read
 - A vector for each passage, made on this computer by a local model
@@ -134,7 +135,7 @@ Each section is written in the phase that builds it: API in Phase 1, database in
 
 ## Known limitations
 
-Invitation links must be sent by hand, because the app does not send email. The Super Admin role has no features yet. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Searching and asking work only through the API. The search was measured only on a small set of invented documents, and the quality of the answers has not been measured yet.
+Invitation links must be sent by hand, because the app does not send email. The Super Admin role has no features yet. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Searching and asking work only through the API. The search and the answers were measured only on a small set of invented documents.
 
 ## Contributing
 

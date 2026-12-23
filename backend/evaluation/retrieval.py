@@ -51,21 +51,26 @@ def is_right(passage: Passage, question: dict) -> bool:
     return passage.file == question["file"] and question["answer"] in text
 
 
-def ask_all(passages: list[Passage], with_title: bool) -> list[Result]:
+def rank_all(passages: list[Passage], with_title: bool) -> list[list[tuple[float, Passage]]]:
+    """For each question, all passages with their score, best first."""
     texts = [
         embeddings.searchable_text(p.file, p.content) if with_title else p.content for p in passages
     ]
     vectors = embeddings.embed(texts)
-    results = []
-    for question, vector in zip(
-        QUESTIONS, embeddings.embed([q["question"] for q in QUESTIONS]), strict=True
-    ):
+    rankings = []
+    for vector in embeddings.embed([q["question"] for q in QUESTIONS]):
         scores = [sum(a * b for a, b in zip(vector, other, strict=True)) for other in vectors]
-        ranked = sorted(range(len(passages)), key=lambda i: -scores[i])
+        rankings.append(sorted(zip(scores, passages, strict=True), key=lambda pair: -pair[0]))
+    return rankings
+
+
+def ask_all(passages: list[Passage], with_title: bool) -> list[Result]:
+    results = []
+    for question, ranked in zip(QUESTIONS, rank_all(passages, with_title), strict=True):
         place = None
         if "answer" in question:
-            place = next(n for n, i in enumerate(ranked, 1) if is_right(passages[i], question))
-        results.append(Result(question["question"], place, max(scores)))
+            place = next(n for n, (_, p) in enumerate(ranked, 1) if is_right(p, question))
+        results.append(Result(question["question"], place, ranked[0][0]))
     return results
 
 
