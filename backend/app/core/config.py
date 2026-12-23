@@ -30,6 +30,11 @@ class Settings(BaseSettings):
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     models_folder: Path = PROJECT_ROOT / "models_cache"
 
+    # Passages are sent to this address, so keep it on a computer you trust.
+    ollama_url: str = "http://127.0.0.1:11434"
+    chat_model: str = "granite4.1:8b"
+    answer_passages: int = 5
+
     @property
     def index_version(self) -> str:
         """Describes how vectors are made. When it changes, old documents need a reindex."""
