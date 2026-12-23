@@ -3,6 +3,7 @@ import re
 from zlib import crc32
 
 PASSWORD = "correct horse battery"
+TEXT = b"The office closes at 6 pm on Fridays."
 
 
 def register(client, name, organization):
@@ -36,3 +37,7 @@ def pretend_embed(texts):
         length = math.hypot(*vector) or 1.0
         vectors.append([number / length for number in vector])
     return vectors
+
+
+def upload(client, base, headers, name="hours.txt", data=TEXT, **form):
+    return client.post(base, files={"file": (name, data)}, data=form, headers=headers)

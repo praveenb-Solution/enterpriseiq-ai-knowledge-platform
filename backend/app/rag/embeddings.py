@@ -4,6 +4,7 @@ Texts with a similar meaning get similar vectors, even when they share no words.
 The model runs on this computer, so no text is sent anywhere.
 """
 
+import os
 from functools import lru_cache
 from threading import Lock
 
@@ -26,6 +27,8 @@ def embed(texts: list[str]) -> list[list[float]]:
 
 @lru_cache
 def _load_model():
+    # Without this, a library contacts huggingface.co each time the model is loaded.
+    os.environ["HF_HUB_OFFLINE"] = "1"
     # Imported here because it takes seconds, and most of the program never needs it.
     from sentence_transformers import SentenceTransformer
 

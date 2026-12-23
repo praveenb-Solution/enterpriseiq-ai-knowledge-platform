@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.api import auth, documents, health, invitations, organizations
+from app.api import auth, documents, health, invitations, organizations, search
 from app.core.database import SessionLocal
 from app.core.errors import Problem, show_problem
 from app.ingestion.process import mark_interrupted
@@ -31,5 +31,5 @@ app = FastAPI(
 )
 app.add_exception_handler(Problem, show_problem)
 
-for module in (health, auth, organizations, documents, invitations):
+for module in (health, auth, organizations, documents, search, invitations):
     app.include_router(module.router, prefix="/api/v1")

@@ -1,47 +1,9 @@
-import uuid
-
-import pytest
 from sqlalchemy import func, select, update
 
 from app.core.config import settings
 from app.ingestion import process
-from app.models import Document, DocumentChunk, DocumentPermission, Membership
-from tests.helpers import register, sign_in
-
-TEXT = b"The office closes at 6 pm on Fridays."
-
-
-@pytest.fixture
-def bluebird(client, db):
-    """Helen is the admin. Victor and Maya are members. Returns the address and their ids."""
-    helen = register(client, "helen", "Bluebird Supply")
-    organization_id = helen["memberships"][0]["organization_id"]
-    ids = {"helen": helen["id"]}
-    for name in ("victor", "maya"):
-        ids[name] = register(client, name, f"{name}'s company")["id"]
-        db.add(
-            Membership(
-                organization_id=uuid.UUID(organization_id),
-                user_id=uuid.UUID(ids[name]),
-                role="member",
-            )
-        )
-    db.commit()
-    return f"/api/v1/organizations/{organization_id}", ids
-
-
-@pytest.fixture
-def base(bluebird):
-    return f"{bluebird[0]}/documents"
-
-
-@pytest.fixture
-def helen(client, bluebird):
-    return sign_in(client, "helen")
-
-
-def upload(client, base, headers, name="hours.txt", data=TEXT, **form):
-    return client.post(base, files={"file": (name, data)}, data=form, headers=headers)
+from app.models import Document, DocumentChunk, DocumentPermission
+from tests.helpers import TEXT, register, sign_in, upload
 
 
 def names(client, base, person):

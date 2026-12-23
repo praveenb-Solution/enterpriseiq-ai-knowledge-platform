@@ -1,6 +1,7 @@
 """Runs all tests in a separate database, so your real data is never touched."""
 
 import os
+import uuid
 from pathlib import Path
 
 import psycopg
@@ -8,6 +9,8 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from dotenv import dotenv_values
+
+from tests.helpers import pretend_embed, register, sign_in
 
 env = {**dotenv_values(Path(__file__).parents[2] / ".env"), **os.environ}
 TEST_DATABASE = env["POSTGRES_DB"].removesuffix("_test") + "_test"
@@ -58,7 +61,6 @@ def client(db, tmp_path, monkeypatch):
     from app.core.database import get_db, get_session_factory
     from app.main import app
     from app.rag import embeddings
-    from tests.helpers import pretend_embed
 
     monkeypatch.setattr(settings, "storage_folder", tmp_path)
     monkeypatch.setattr(embeddings, "embed", pretend_embed)
@@ -66,3 +68,34 @@ def client(db, tmp_path, monkeypatch):
     app.dependency_overrides[get_session_factory] = lambda: lambda: nullcontext(db)
     yield TestClient(app)
     app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def bluebird(client, db):
+    """Helen is the admin. Victor and Maya are members. Returns the address and their ids."""
+    from app.models import Membership
+
+    helen = register(client, "helen", "Bluebird Supply")
+    organization_id = helen["memberships"][0]["organization_id"]
+    ids = {"helen": helen["id"]}
+    for name in ("victor", "maya"):
+        ids[name] = register(client, name, f"{name}'s company")["id"]
+        db.add(
+            Membership(
+                organization_id=uuid.UUID(organization_id),
+                user_id=uuid.UUID(ids[name]),
+                role="member",
+            )
+        )
+    db.commit()
+    return f"/api/v1/organizations/{organization_id}", ids
+
+
+@pytest.fixture
+def base(bluebird):
+    return f"{bluebird[0]}/documents"
+
+
+@pytest.fixture
+def helen(client, bluebird):
+    return sign_in(client, "helen")
