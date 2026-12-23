@@ -1,0 +1,19 @@
+Bluebird Supply IT Support Guide
+
+Contacting support
+The help desk is open from 7 am to 7 pm on business days. Send a ticket through the support portal. For an outage that stops a whole team, call extension 4300 instead.
+
+Resetting your password
+Use the self-service page to choose a new password. You need your phone to confirm the change. After five wrong attempts, your account is locked for 20 minutes.
+
+New equipment
+Laptops are replaced every four years. A second monitor can be ordered without approval. Any other equipment above 300 dollars needs approval from your manager.
+
+Remote connection
+Connect to the VPN before you open internal systems from home. The VPN disconnects after 12 hours. Public wireless networks are allowed only with the VPN switched on.
+
+Installing software
+You can install programs from the company catalog yourself. For anything else, open a ticket and describe why you need it. Browser extensions must also come from the catalog.
+
+Backups
+Files in your team folder are backed up every night and kept for 90 days. Files saved only on your desktop are not backed up.
