@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Phase 7: RAG with a local model (in progress)
+
+- Added answers from a local model through Ollama, with checked sources and refusals
+
 ### Phase 6: Embeddings and vector search
 
 - Added a local embedding model, a vector for each passage and a script to update old documents

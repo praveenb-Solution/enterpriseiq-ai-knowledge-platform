@@ -82,5 +82,6 @@ A person can belong to several organizations, with a different role in each.
 | `/api/v1/organizations` | Organizations and members | 4 |
 | `/api/v1/organizations/{id}/documents` | Upload, list, delete, process again | 5 |
 | `/api/v1/organizations/{id}/search` | Find passages by meaning | 6 |
+| `/api/v1/organizations/{id}/ask` | Answer a question with sources | 7 |
 | `/api/v1/chat`, `/api/v1/conversations` | Questions and history | 7 |
 | `/api/v1/analytics` | Admin dashboard numbers | 10 |

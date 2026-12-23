@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 6 of 13 is finished. The API can search documents by meaning, with measured quality. Answers from a local AI model come next.
+**Status:** Phase 7 in progress. The API answers questions with a local AI model and shows its sources. Measuring the answers comes next.
 
 ## Overview
 
@@ -42,6 +42,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - Automatic API documentation at `/api/docs`
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
+- Answers from a local AI model through the API, with sources checked by the program and a refusal when the passages hold no answer
 - A search quality test with nine invented documents: for 34 of 37 questions, the right passage was in the top three ([results](docs/evaluation/retrieval-results.md))
 - Search by meaning through the API, limited to the documents each person may read
 - A vector for each passage, made on this computer by a local model
@@ -87,7 +88,7 @@ Read the [full architecture](docs/architecture/system-architecture.md) and the [
 
 ## System requirements
 
-Git, GitHub CLI, Python 3.13, Node.js 22 or newer, and Docker Desktop. Ollama is needed from Phase 7. To check your computer:
+Git, GitHub CLI, Python 3.13, Node.js 22 or newer, Docker Desktop and Ollama, with about 7 GB free for the AI model. To check your computer:
 
 ```bash
 bash infrastructure/scripts/check_env.sh
@@ -111,10 +112,11 @@ source .venv/bin/activate
 pip install -r requirements-dev.txt
 alembic upgrade head
 python -m scripts.get_model
+ollama pull granite4.1:8b
 uvicorn app.main:app --reload
 ```
 
-Open http://localhost:8000/api/docs. `alembic upgrade head` creates or updates the tables. `scripts.get_model` downloads the search model once, from Hugging Face into `models_cache`. After changing the model or passage size, run `python -m scripts.reindex`. Run the tests with `python -m pytest`, which uses a separate test database, and check the code with `ruff check .`.
+Open http://localhost:8000/api/docs. `alembic upgrade head` creates or updates the tables. `scripts.get_model` downloads the search model once, from Hugging Face into `models_cache`. `ollama pull` downloads the model that writes answers, and `python -m scripts.check_model` tests it. After changing the search model or passage size, run `python -m scripts.reindex`. Run the tests with `python -m pytest`, which uses a separate test database, and check the code with `ruff check .`.
 
 In a second terminal, start the website:
 
@@ -132,7 +134,7 @@ Each section is written in the phase that builds it: API in Phase 1, database in
 
 ## Known limitations
 
-Invitation links must be sent by hand, because the app does not send email. The Super Admin role has no features yet. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Searching works only through the API, and its quality was measured only on a small set of invented documents. There are no AI answers yet.
+Invitation links must be sent by hand, because the app does not send email. The Super Admin role has no features yet. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Searching and asking work only through the API. The search was measured only on a small set of invented documents, and the quality of the answers has not been measured yet.
 
 ## Contributing
 

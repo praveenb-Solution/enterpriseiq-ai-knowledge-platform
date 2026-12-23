@@ -18,7 +18,7 @@ check "Python 3.13" MISSING python3.13 --version
 check Node MISSING node --version
 check npm MISSING npm --version
 check Docker MISSING docker --version
-check Ollama LATER ollama --version
+check Ollama MISSING ollama --version
 
 if docker info </dev/null >/dev/null 2>&1; then echo "OK       Docker is running"; else echo "ACTION   Open Docker Desktop"; missing=1; fi
 if gh auth status </dev/null >/dev/null 2>&1; then echo "OK       Signed in to GitHub"; else echo "ACTION   Run: gh auth login"; missing=1; fi
