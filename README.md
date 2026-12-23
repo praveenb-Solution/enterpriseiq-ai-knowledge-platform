@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 6 in progress. The API can search documents by meaning, and a test set measures how well it works. Choosing the best settings comes next.
+**Status:** Phase 6 of 13 is finished. The API can search documents by meaning, with measured quality. Answers from a local AI model come next.
 
 ## Overview
 
@@ -25,7 +25,7 @@ Employees lose time searching policies, PDFs and shared folders. General AI tool
 - [x] Phase 3: Authentication and authorization
 - [x] Phase 4: Multi-tenant organizations
 - [x] Phase 5: Document ingestion
-- [ ] Phase 6: Embeddings and vector search
+- [x] Phase 6: Embeddings and vector search
 - [ ] Phase 7: RAG with a local model
 - [ ] Phase 8: Chat interface
 - [ ] Phase 9: Security and audit logging
@@ -42,7 +42,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - Automatic API documentation at `/api/docs`
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
-- A search quality test with 45 questions and nine invented documents ([results](docs/evaluation/retrieval-results.md))
+- A search quality test with nine invented documents: for 34 of 37 questions, the right passage was in the top three ([results](docs/evaluation/retrieval-results.md))
 - Search by meaning through the API, limited to the documents each person may read
 - A vector for each passage, made on this computer by a local model
 - Documents page: drag and drop upload, live processing status, search by file name and sharing
@@ -114,7 +114,7 @@ python -m scripts.get_model
 uvicorn app.main:app --reload
 ```
 
-Open http://localhost:8000/api/docs. `alembic upgrade head` creates or updates the tables. `scripts.get_model` downloads the search model once, from Hugging Face into `models_cache`. After changing the model, run `python -m scripts.reindex`. Run the tests with `python -m pytest`, which uses a separate test database, and check the code with `ruff check .`.
+Open http://localhost:8000/api/docs. `alembic upgrade head` creates or updates the tables. `scripts.get_model` downloads the search model once, from Hugging Face into `models_cache`. After changing the model or passage size, run `python -m scripts.reindex`. Run the tests with `python -m pytest`, which uses a separate test database, and check the code with `ruff check .`.
 
 In a second terminal, start the website:
 

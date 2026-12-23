@@ -40,7 +40,7 @@ def search(db: Session, membership: Membership, question: str, limit: int) -> li
         .where(
             can_read(membership),
             Document.status == "ready",
-            Document.embedding_model == settings.embedding_model,
+            Document.index_version == settings.index_version,
         )
         .order_by(distance, DocumentChunk.id)
         .limit(limit)

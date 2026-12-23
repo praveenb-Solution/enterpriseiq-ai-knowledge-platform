@@ -6,6 +6,7 @@ The model runs on this computer, so no text is sent anywhere.
 
 import os
 from functools import lru_cache
+from pathlib import Path
 from threading import Lock
 
 from app.core.config import settings
@@ -16,6 +17,12 @@ _one_at_a_time = Lock()
 
 class ModelUnavailable(Exception):
     """The model was not downloaded, or does not fit the database."""
+
+
+def searchable_text(filename: str, content: str) -> str:
+    """Adds the document title, so a passage keeps its subject. See decision 8."""
+    title = Path(filename).stem.replace("-", " ").replace("_", " ").capitalize()
+    return f"{title[:100]}\n{content}"
 
 
 def embed(texts: list[str]) -> list[list[float]]:

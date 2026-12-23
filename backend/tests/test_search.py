@@ -66,7 +66,7 @@ def test_another_organization_is_never_searched(client, base, helen):
     assert found(reply) == []
 
 
-@pytest.mark.parametrize("change", [{"status": "processing"}, {"embedding_model": "another"}])
+@pytest.mark.parametrize("change", [{"status": "processing"}, {"index_version": "another"}])
 def test_unfinished_and_outdated_documents_are_skipped(client, db, base, helen, ask, change):
     upload(client, base, helen, "salary.txt", SALARY)
     db.execute(update(Document).values(**change))

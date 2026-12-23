@@ -22,12 +22,15 @@ log = logging.getLogger(__name__)
 
 def process_document(document_id: uuid.UUID, session_factory: sessionmaker) -> None:
     with session_factory() as db:
-        if not _claim(db, document_id):
+        filename = _claim(db, document_id)
+        if filename is None:
             return
         try:
             pages = extract(storage.path_of(document_id).read_bytes())
             chunks = split_document(pages, settings.chunk_size, settings.chunk_overlap)
-            vectors = embeddings.embed([chunk.content for chunk in chunks])
+            vectors = embeddings.embed(
+                [embeddings.searchable_text(filename, chunk.content) for chunk in chunks]
+            )
             rows = [
                 DocumentChunk(
                     document_id=document_id,
@@ -47,15 +50,18 @@ def process_document(document_id: uuid.UUID, session_factory: sessionmaker) -> N
             _finish(db, document_id, "failed", "Something went wrong. Please try again.")
 
 
-def _claim(db: Session, document_id: uuid.UUID) -> bool:
-    """Only one run can change "uploaded" to "processing", so work is never done twice."""
-    claimed = db.execute(
+def _claim(db: Session, document_id: uuid.UUID) -> str | None:
+    """Only one run can change "uploaded" to "processing", so work is never done twice.
+
+    Returns the file name, or None if there is nothing to do."""
+    filename = db.scalar(
         update(Document)
         .where(Document.id == document_id, Document.status == "uploaded")
         .values(status="processing", error_message=None)
-    ).rowcount
+        .returning(Document.filename)
+    )
     db.commit()
-    return bool(claimed)
+    return filename
 
 
 def _finish(
@@ -73,7 +79,7 @@ def _finish(
     db.add_all(rows or [])
     document.status = status
     document.error_message = message
-    document.embedding_model = settings.embedding_model if rows else None
+    document.index_version = settings.index_version if rows else None
     db.commit()
 
 

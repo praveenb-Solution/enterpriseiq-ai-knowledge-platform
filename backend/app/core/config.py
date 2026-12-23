@@ -31,6 +31,11 @@ class Settings(BaseSettings):
     models_folder: Path = PROJECT_ROOT / "models_cache"
 
     @property
+    def index_version(self) -> str:
+        """Describes how vectors are made. When it changes, old documents need a reindex."""
+        return f"{self.embedding_model}, {self.chunk_size}/{self.chunk_overlap}, title"
+
+    @property
     def database_url(self) -> URL:
         return URL.create(
             "postgresql+psycopg",

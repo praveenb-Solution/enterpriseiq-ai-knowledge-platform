@@ -1,6 +1,6 @@
-"""Processes every document that has no vectors from the current model.
+"""Processes every document whose vectors were made with older settings.
 
-Run it from the backend folder after changing the model: python -m scripts.reindex
+Run it from the backend folder after changing the model or passage size: python -m scripts.reindex
 """
 
 from sqlalchemy import select
@@ -20,7 +20,7 @@ def reindex(session_factory: sessionmaker) -> list[tuple[str, str]]:
         outdated = db.scalars(
             select(Document).where(
                 Document.status.in_(["ready", "failed"]),
-                Document.embedding_model.is_distinct_from(settings.embedding_model),
+                Document.index_version.is_distinct_from(settings.index_version),
             )
         ).all()
         for document in outdated:

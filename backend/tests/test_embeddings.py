@@ -27,9 +27,10 @@ def upload(client):
 def test_each_passage_is_saved_with_its_own_vector(db, upload):
     text = " ".join(f"Rule number {n} is about topic {n}." for n in range(100))
     assert upload("rules.txt", text)["passages"] > 1
-    assert db.scalar(select(Document.embedding_model)) == settings.embedding_model
+    assert db.scalar(select(Document.index_version)) == settings.index_version
     for chunk in db.scalars(select(DocumentChunk)):
-        assert list(chunk.embedding) == pytest.approx(pretend_embed([chunk.content])[0], abs=1e-6)
+        text = f"Rules\n{chunk.content}"  # the title is part of the vector
+        assert list(chunk.embedding) == pytest.approx(pretend_embed([text])[0], abs=1e-6)
 
 
 def test_missing_model_gives_a_clear_message(upload, monkeypatch):
@@ -54,7 +55,18 @@ def test_reindex_updates_only_outdated_documents(db, upload):
     upload("old.txt", "This one used another model.")
     upload("new.txt", "This one is up to date.")
     db.execute(
-        update(Document).where(Document.filename == "old.txt").values(embedding_model="another")
+        update(Document).where(Document.filename == "old.txt").values(index_version="another")
     )
     assert reindex(lambda: nullcontext(db)) == [("old.txt", "ready")]
     assert reindex(lambda: nullcontext(db)) == []
+
+
+@pytest.mark.parametrize("name", ["travel-policy.pdf", "travel_policy.pdf"])
+def test_title_comes_from_the_file_name(name):
+    assert embeddings.searchable_text(name, "Text") == "Travel policy\nText"
+
+
+def test_changing_the_passage_size_changes_the_version(monkeypatch):
+    before = settings.index_version
+    monkeypatch.setattr(settings, "chunk_size", 400)
+    assert settings.index_version != before

@@ -52,7 +52,9 @@ def is_right(passage: Passage, question: dict) -> bool:
 
 
 def ask_all(passages: list[Passage], with_title: bool) -> list[Result]:
-    texts = [f"{title(p.file)}\n{p.content}" if with_title else p.content for p in passages]
+    texts = [
+        embeddings.searchable_text(p.file, p.content) if with_title else p.content for p in passages
+    ]
     vectors = embeddings.embed(texts)
     results = []
     for question, vector in zip(
@@ -65,10 +67,6 @@ def ask_all(passages: list[Passage], with_title: bool) -> list[Result]:
             place = next(n for n, i in enumerate(ranked, 1) if is_right(passages[i], question))
         results.append(Result(question["question"], place, max(scores)))
     return results
-
-
-def title(file: str) -> str:
-    return Path(file).stem.replace("-", " ").capitalize()
 
 
 def summary(results: list[Result]) -> dict[str, str]:
