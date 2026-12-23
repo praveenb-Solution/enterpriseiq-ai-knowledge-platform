@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 7 in progress. The API answers questions with a local AI model and shows its sources, and a test set measures the answers.
+**Status:** Phase 7 of 13 is finished. The API answers questions with a local AI model and shows its sources. The chat page comes next.
 
 ## Overview
 
@@ -26,7 +26,7 @@ Employees lose time searching policies, PDFs and shared folders. General AI tool
 - [x] Phase 4: Multi-tenant organizations
 - [x] Phase 5: Document ingestion
 - [x] Phase 6: Embeddings and vector search
-- [ ] Phase 7: RAG with a local model
+- [x] Phase 7: RAG with a local model
 - [ ] Phase 8: Chat interface
 - [ ] Phase 9: Security and audit logging
 - [ ] Phase 10: Admin dashboard
@@ -43,7 +43,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
 - Answers from a local AI model through the API, with sources checked by the program and a refusal when the passages hold no answer
-- An answer quality test with 45 questions that compares models ([results](docs/evaluation/answer-results.md))
+- An answer quality test: 31 of 37 questions answered correctly, and all 8 questions without an answer refused ([results](docs/evaluation/answer-results.md))
 - A search quality test with nine invented documents: for 34 of 37 questions, the right passage was in the top three ([results](docs/evaluation/retrieval-results.md))
 - Search by meaning through the API, limited to the documents each person may read
 - A vector for each passage, made on this computer by a local model

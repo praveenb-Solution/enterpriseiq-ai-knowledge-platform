@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### Phase 7: RAG with a local model (in progress)
+### Phase 7: RAG with a local model
 
 - Added answers from a local model through Ollama, with checked sources and refusals
 - Added a script that measures the answers and compares models
