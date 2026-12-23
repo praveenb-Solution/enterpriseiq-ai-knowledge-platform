@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users } from "lucide-react";
+import { FileText, LayoutDashboard, Users } from "lucide-react";
 import { useState } from "react";
 import { Navigate, NavLink, Outlet, useNavigate, useOutletContext, useParams } from "react-router";
 import { Button, ErrorMessage, inputStyle } from "../components/ui";
@@ -14,7 +14,10 @@ export default function OrganizationLayout() {
   const current = user?.memberships.find((m) => m.organization_id === organizationId);
   if (!user || !current) return <Navigate to="/dashboard" replace />;
 
-  const links = [{ to: "", label: "Overview", Icon: LayoutDashboard }];
+  const links = [
+    { to: "", label: "Overview", Icon: LayoutDashboard },
+    { to: "documents", label: "Documents", Icon: FileText },
+  ];
   if (current.role === "admin") links.push({ to: "people", label: "People", Icon: Users });
 
   return (
@@ -42,7 +45,7 @@ export default function OrganizationLayout() {
             <NavLink
               key={label}
               to={to}
-              end
+              end={to === ""}
               className="flex items-center gap-2 rounded-md px-3 py-2 hover:bg-slate-200 aria-[current=page]:bg-brand/10 aria-[current=page]:font-medium aria-[current=page]:text-brand dark:hover:bg-slate-800 dark:aria-[current=page]:bg-brand-light/15 dark:aria-[current=page]:text-brand-light"
             >
               <Icon aria-hidden="true" className="size-4" />

@@ -80,6 +80,6 @@ A person can belong to several organizations, with a different role in each.
 | `/api/v1/health` | Is the API running? | 1 |
 | `/api/v1/auth` | Register, sign in, refresh, sign out | 3 |
 | `/api/v1/organizations` | Organizations and members | 4 |
-| `/api/v1/documents` | Upload, list, delete, process again | 5 |
+| `/api/v1/organizations/{id}/documents` | Upload, list, delete, process again | 5 |
 | `/api/v1/chat`, `/api/v1/conversations` | Questions and history | 7 |
 | `/api/v1/analytics` | Admin dashboard numbers | 10 |

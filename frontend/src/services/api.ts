@@ -55,14 +55,29 @@ async function readError(reply: Response): Promise<ApiError> {
   return new ApiError("Something went wrong. Please try again.", reply.status);
 }
 
-export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
+async function request(path: string, options: RequestInit = {}): Promise<Response> {
   let reply = await send(path, options);
   if (reply.status === 401 && accessToken) {
     if (await refreshSession()) reply = await send(path, options);
     else sessionEnded();
   }
   if (!reply.ok) throw await readError(reply);
+  return reply;
+}
+
+export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const reply = await request(path, options);
   return reply.status === 204 ? (undefined as T) : reply.json();
+}
+
+// A normal link cannot send the access token, so the file is fetched first and then saved.
+export async function download(path: string, filename: string): Promise<void> {
+  const file = await (await request(path)).blob();
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
 }
 
 export function postJson<T>(path: string, body: unknown): Promise<T> {
