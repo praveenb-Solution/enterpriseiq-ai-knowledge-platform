@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 7 of 13 is finished. The API answers questions with a local AI model and shows its sources. The chat page comes next.
+**Status:** Phase 8 in progress. The API saves conversations with their answers, sources and feedback. The chat page comes next.
 
 ## Overview
 
@@ -42,6 +42,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - Automatic API documentation at `/api/docs`
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
+- Private saved conversations through the API, with feedback, and sources that disappear when access ends
 - Answers from a local AI model through the API, with sources checked by the program and a refusal when the passages hold no answer
 - An answer quality test: 31 of 37 questions answered correctly, and all 8 questions without an answer refused ([results](docs/evaluation/answer-results.md))
 - A search quality test with nine invented documents: for 34 of 37 questions, the right passage was in the top three ([results](docs/evaluation/retrieval-results.md))
@@ -135,7 +136,7 @@ Each section is written in the phase that builds it: API in Phase 1, database in
 
 ## Known limitations
 
-Invitation links must be sent by hand, because the app does not send email. The Super Admin role has no features yet. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Searching and asking work only through the API. The search and the answers were measured only on a small set of invented documents.
+Invitation links must be sent by hand, because the app does not send email. The Super Admin role has no features yet. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Searching and asking work only through the API. Each question is answered on its own, without remembering earlier ones. The search and the answers were measured only on a small set of invented documents.
 
 ## Contributing
 

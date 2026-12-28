@@ -1,3 +1,4 @@
+import json
 import math
 import re
 from zlib import crc32
@@ -41,3 +42,24 @@ def pretend_embed(texts):
 
 def upload(client, base, headers, name="hours.txt", data=TEXT, **form):
     return client.post(base, files={"file": (name, data)}, data=form, headers=headers)
+
+
+class PretendModel:
+    """Gives a prepared reply and remembers what it was sent."""
+
+    name = "pretend"
+
+    def __init__(self):
+        self.reply = reply(("Visitors park behind the building.", [1]))
+        self.received = []
+
+    def complete(self, instructions, message, schema):
+        self.received.append(json.loads(message))
+        if isinstance(self.reply, Exception):
+            raise self.reply
+        return self.reply
+
+
+def reply(*statements, found=True):
+    items = [{"text": text, "sources": sources} for text, sources in statements]
+    return json.dumps({"answer_found": found, "statements": items})

@@ -3,40 +3,11 @@ import json
 import httpx2
 import pytest
 
-from app.main import app
-from app.rag.llm import LanguageModelUnavailable, Ollama, get_language_model
-from tests.helpers import sign_in, upload
+from app.rag.llm import LanguageModelUnavailable, Ollama
+from tests.helpers import reply, sign_in, upload
 
 PARKING = b"Visitors park behind the main building."
 SALARY = b"The salary of the director is secret."
-
-
-class PretendModel:
-    """Gives a prepared reply and remembers what it was sent."""
-
-    name = "pretend"
-
-    def __init__(self):
-        self.reply = reply(("Visitors park behind the building.", [1]))
-        self.received = []
-
-    def complete(self, instructions, message, schema):
-        self.received.append(json.loads(message))
-        if isinstance(self.reply, Exception):
-            raise self.reply
-        return self.reply
-
-
-def reply(*statements, found=True):
-    items = [{"text": text, "sources": sources} for text, sources in statements]
-    return json.dumps({"answer_found": found, "statements": items})
-
-
-@pytest.fixture
-def model(client):
-    pretend = PretendModel()
-    app.dependency_overrides[get_language_model] = lambda: pretend
-    return pretend
 
 
 @pytest.fixture

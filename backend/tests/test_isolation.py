@@ -4,6 +4,7 @@ The tests read the list of endpoints from the API itself. Any endpoint added lat
 /organizations/{organization_id} is checked automatically.
 """
 
+import re
 import uuid
 
 import pytest
@@ -30,8 +31,7 @@ def companies(client):
 
 def call(client, method, path, organization_id, headers=None):
     path = path.replace("{organization_id}", organization_id)
-    for name in ("{user_id}", "{invitation_id}", "{document_id}"):
-        path = path.replace(name, str(uuid.uuid4()))
+    path = re.sub(r"\{\w+\}", lambda _: str(uuid.uuid4()), path)
     return client.request(method, path, headers=headers)
 
 

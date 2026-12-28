@@ -1,5 +1,5 @@
 from app.models.accounts import Membership, Organization, User
-from app.models.activity import AuditLog, Conversation, Message
+from app.models.activity import AuditLog, Conversation, Message, MessageSource
 from app.models.base import Base
 from app.models.documents import Document, DocumentChunk, DocumentPermission
 from app.models.invitations import Invitation
@@ -15,6 +15,7 @@ __all__ = [
     "Invitation",
     "Membership",
     "Message",
+    "MessageSource",
     "Organization",
     "RefreshToken",
     "User",

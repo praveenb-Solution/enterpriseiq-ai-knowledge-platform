@@ -1,7 +1,7 @@
 import uuid
 from typing import Any
 
-from sqlalchemy import CheckConstraint, ForeignKey, String, Text
+from sqlalchemy import CheckConstraint, ForeignKey, String, Text, UniqueConstraint
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -24,15 +24,41 @@ class Conversation(Base):
 
 class Message(Base):
     __tablename__ = "messages"
-    __table_args__ = (CheckConstraint("role IN ('user', 'assistant')", name="role"),)
+    __table_args__ = (
+        CheckConstraint("role IN ('user', 'assistant')", name="role"),
+        CheckConstraint("feedback IN ('good', 'bad')", name="feedback"),
+        UniqueConstraint("conversation_id", "position"),
+    )
 
     id: Mapped[Id]
     conversation_id: Mapped[uuid.UUID] = mapped_column(
-        ForeignKey("conversations.id", ondelete="CASCADE"), index=True
+        ForeignKey("conversations.id", ondelete="CASCADE")
     )
+    position: Mapped[int]
     role: Mapped[str] = mapped_column(String(20))
     content: Mapped[str] = mapped_column(Text)
     created_at: Mapped[CreatedAt]
+    # Only for messages from the assistant:
+    answered: Mapped[bool | None]
+    model: Mapped[str | None] = mapped_column(String(100))
+    seconds: Mapped[float | None]
+    feedback: Mapped[str | None] = mapped_column(String(10))
+
+
+class MessageSource(Base):
+    """A passage behind an answer. Deleting the document deletes this copy of its text too."""
+
+    __tablename__ = "message_sources"
+
+    message_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("messages.id", ondelete="CASCADE"), primary_key=True
+    )
+    number: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    page_number: Mapped[int | None]
+    content: Mapped[str] = mapped_column(Text)
 
 
 class AuditLog(Base):

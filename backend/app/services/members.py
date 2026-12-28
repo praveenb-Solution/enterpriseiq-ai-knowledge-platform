@@ -6,7 +6,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import Problem
-from app.models import Document, DocumentPermission, Membership, Organization
+from app.models import Conversation, Document, DocumentPermission, Membership, Organization
 
 
 def _get_locked(db: Session, organization_id: uuid.UUID, user_id: uuid.UUID) -> Membership:
@@ -50,6 +50,11 @@ def remove(db: Session, organization_id: uuid.UUID, user_id: uuid.UUID) -> None:
     db.execute(
         delete(DocumentPermission).where(
             DocumentPermission.user_id == user_id, DocumentPermission.document_id.in_(theirs)
+        )
+    )
+    db.execute(
+        delete(Conversation).where(
+            Conversation.user_id == user_id, Conversation.organization_id == organization_id
         )
     )
     db.delete(membership)

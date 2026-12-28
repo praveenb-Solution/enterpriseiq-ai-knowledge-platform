@@ -10,7 +10,7 @@ from alembic import command
 from alembic.config import Config
 from dotenv import dotenv_values
 
-from tests.helpers import pretend_embed, register, sign_in
+from tests.helpers import PretendModel, pretend_embed, register, sign_in
 
 env = {**dotenv_values(Path(__file__).parents[2] / ".env"), **os.environ}
 TEST_DATABASE = env["POSTGRES_DB"].removesuffix("_test") + "_test"
@@ -99,3 +99,13 @@ def base(bluebird):
 @pytest.fixture
 def helen(client, bluebird):
     return sign_in(client, "helen")
+
+
+@pytest.fixture
+def model(client):
+    from app.main import app
+    from app.rag.llm import get_language_model
+
+    pretend = PretendModel()
+    app.dependency_overrides[get_language_model] = lambda: pretend
+    return pretend

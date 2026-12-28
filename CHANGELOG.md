@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Phase 8: Chat interface (in progress)
+
+- Added private saved conversations with sources and feedback
+
 ### Phase 7: RAG with a local model
 
 - Added answers from a local model through Ollama, with checked sources and refusals
