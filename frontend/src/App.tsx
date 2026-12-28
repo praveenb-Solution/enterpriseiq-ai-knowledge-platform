@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import { AuthProvider, useAuth } from "./hooks/useAuth";
 import OrganizationLayout from "./layouts/OrganizationLayout";
+import ChatPage from "./pages/ChatPage";
 import DocumentPage from "./pages/DocumentPage";
 import DocumentsPage from "./pages/DocumentsPage";
 import JoinPage from "./pages/JoinPage";
@@ -49,6 +50,8 @@ export default function App() {
             <Route path="/dashboard" element={<Only when="signed-in"><FirstOrganization /></Only>} />
             <Route path="/org/:organizationId" element={<Only when="signed-in"><OrganizationLayout /></Only>}>
               <Route index element={<OverviewPage />} />
+              <Route path="chat" element={<ChatPage />} />
+              <Route path="chat/:conversationId" element={<ChatPage />} />
               <Route path="documents" element={<DocumentsPage />} />
               <Route path="documents/:documentId" element={<DocumentPage />} />
               <Route path="people" element={<PeoplePage />} />

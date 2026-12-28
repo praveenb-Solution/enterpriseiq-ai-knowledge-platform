@@ -1,4 +1,4 @@
-import { FileText, LayoutDashboard, Users } from "lucide-react";
+import { FileText, LayoutDashboard, MessageCircle, Users } from "lucide-react";
 import { useState } from "react";
 import { Navigate, NavLink, Outlet, useNavigate, useOutletContext, useParams } from "react-router";
 import { Button, ErrorMessage, inputStyle } from "../components/ui";
@@ -16,13 +16,14 @@ export default function OrganizationLayout() {
 
   const links = [
     { to: "", label: "Overview", Icon: LayoutDashboard },
+    { to: "chat", label: "Ask", Icon: MessageCircle },
     { to: "documents", label: "Documents", Icon: FileText },
   ];
   if (current.role === "admin") links.push({ to: "people", label: "People", Icon: Users });
 
   return (
     <div className="min-h-screen md:grid md:grid-cols-[15rem_1fr]">
-      <aside className="flex flex-col gap-6 border-b border-slate-200 p-5 md:min-h-screen md:border-r md:border-b-0 dark:border-slate-800">
+      <aside className="flex flex-col gap-6 border-b border-slate-200 p-5 md:sticky md:top-0 md:h-screen md:overflow-y-auto md:border-r md:border-b-0 dark:border-slate-800">
         <span className="text-lg font-semibold text-brand dark:text-brand-light">EnterpriseIQ</span>
         {user.memberships.length > 1 ? (
           <select
@@ -40,7 +41,7 @@ export default function OrganizationLayout() {
         ) : (
           <p className="font-medium">{current.organization_name}</p>
         )}
-        <nav aria-label="Main" className="flex gap-1 md:flex-col">
+        <nav aria-label="Main" className="flex flex-wrap gap-1 md:flex-col md:flex-nowrap">
           {links.map(({ to, label, Icon }) => (
             <NavLink
               key={label}

@@ -5,6 +5,7 @@
 ### Phase 8: Chat interface (in progress)
 
 - Added private saved conversations with sources and feedback
+- Added the chat page with source previews, copying, feedback and history
 
 ### Phase 7: RAG with a local model
 
