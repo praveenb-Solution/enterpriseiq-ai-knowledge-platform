@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "lint": "oxlint --deny-warnings src",
-    "test": "vitest run"
+    "test": "vitest run",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "6.0.1",
@@ -26,6 +27,7 @@
     "@vitejs/plugin-react": "6.3.1",
     "jsdom": "31.3.0",
     "oxlint": "1.99.0",
+    "playwright-core": "1.66.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
     "vite": "8.4.5",
