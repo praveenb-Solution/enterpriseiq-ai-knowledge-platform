@@ -1,15 +1,21 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Cookie, Depends, HTTPException, Response
+from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, HTTPException, Response
 from fastapi.security import OAuth2PasswordRequestForm
 
 from app.core.config import settings
-from app.core.database import Database
+from app.core.database import Database, SessionFactory
 from app.models import User
-from app.schemas.auth import ProfileResponse, RegisterRequest, TokenResponse
+from app.schemas.auth import (
+    ForgotPasswordRequest,
+    ProfileResponse,
+    RegisterRequest,
+    ResetPasswordRequest,
+    TokenResponse,
+)
 from app.security.current_user import CurrentUser
 from app.security.tokens import create_access_token
-from app.services import accounts, sessions
+from app.services import accounts, password_resets, sessions
 
 router = APIRouter(prefix="/auth", tags=["sign-in"])
 
@@ -76,6 +82,23 @@ def refresh(db: Database, response: Response, token: RefreshCookie = None) -> To
 def logout(db: Database, response: Response, token: RefreshCookie = None) -> None:
     if token:
         sessions.end(db, token)
+    response.delete_cookie(COOKIE_NAME, path=COOKIE_PATH)
+
+
+@router.post("/forgot-password", status_code=202)
+def forgot_password(
+    data: ForgotPasswordRequest, background: BackgroundTasks, session_factory: SessionFactory
+) -> None:
+    """Always gives the same reply, just as fast, so nobody learns who has an account."""
+    background.add_task(password_resets.send_link, session_factory, data.email)
+
+
+@router.post("/reset-password", status_code=204)
+def reset_password(
+    data: ResetPasswordRequest, db: Database, background: BackgroundTasks, response: Response
+) -> None:
+    email = password_resets.use_link(db, data.token, data.password)
+    background.add_task(password_resets.confirm, email)
     response.delete_cookie(COOKIE_NAME, path=COOKIE_PATH)
 
 

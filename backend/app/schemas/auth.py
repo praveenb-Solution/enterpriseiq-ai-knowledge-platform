@@ -7,13 +7,23 @@ from pydantic import AfterValidator, BaseModel, EmailStr, Field, StringConstrain
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=200)]
 Email = Annotated[EmailStr, AfterValidator(str.lower)]
+NewPassword = Annotated[str, Field(min_length=12, max_length=128)]
 
 
 class RegisterRequest(BaseModel):
     full_name: Name
     email: Email
-    password: str = Field(min_length=12, max_length=128)
+    password: NewPassword
     organization_name: Name
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: Email
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str = Field(max_length=100)
+    password: NewPassword
 
 
 class TokenResponse(BaseModel):

@@ -6,11 +6,13 @@ import OrganizationLayout from "./layouts/OrganizationLayout";
 import ChatPage from "./pages/ChatPage";
 import DocumentPage from "./pages/DocumentPage";
 import DocumentsPage from "./pages/DocumentsPage";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import JoinPage from "./pages/JoinPage";
 import LandingPage from "./pages/LandingPage";
 import OverviewPage from "./pages/OverviewPage";
 import PeoplePage from "./pages/PeoplePage";
 import RegisterPage from "./pages/RegisterPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 import SignInPage from "./pages/SignInPage";
 import { queryClient } from "./services/queryClient";
 
@@ -45,6 +47,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/join" element={<JoinPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/sign-in" element={<Only when="signed-out"><SignInPage /></Only>} />
             <Route path="/register" element={<Only when="signed-out"><RegisterPage /></Only>} />
             <Route path="/dashboard" element={<Only when="signed-in"><FirstOrganization /></Only>} />

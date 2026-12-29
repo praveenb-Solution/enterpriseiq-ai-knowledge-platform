@@ -34,6 +34,21 @@ export function Field({ label, name, type = "text", hint, ...rest }: FieldProps)
   );
 }
 
+// The sheet of paper that every sign-in page is written on.
+export function AccountSheet({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="grid min-h-screen place-items-center bg-pine px-5 py-12">
+      <main className="sheet w-full max-w-md px-8 py-9">
+        <Link to="/" className="wide font-bold text-brand dark:text-brand-light">
+          EnterpriseIQ
+        </Link>
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight">{title}</h1>
+        {children}
+      </main>
+    </div>
+  );
+}
+
 type FormProps = {
   title: string;
   button: string;
@@ -60,12 +75,7 @@ export default function AccountForm({ title, button, onSubmit, children, footer 
   }
 
   return (
-    <div className="grid min-h-screen place-items-center bg-pine px-5 py-12">
-    <main className="sheet w-full max-w-md px-8 py-9">
-      <Link to="/" className="wide font-bold text-brand dark:text-brand-light">
-        EnterpriseIQ
-      </Link>
-      <h1 className="mt-6 text-3xl font-semibold tracking-tight">{title}</h1>
+    <AccountSheet title={title}>
       <form onSubmit={submit} className="mt-8 space-y-5">
         {children}
         {error && (
@@ -81,7 +91,6 @@ export default function AccountForm({ title, button, onSubmit, children, footer 
         </button>
       </form>
       <p className="mt-6 text-sm text-slate-600 dark:text-slate-400">{footer}</p>
-    </main>
-    </div>
+    </AccountSheet>
   );
 }

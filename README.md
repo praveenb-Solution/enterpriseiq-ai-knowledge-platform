@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 8 of 13 is finished. People can ask questions, open the sources and return to old conversations. Security and audit logging come next.
+**Status:** Phase 9 in progress. People can ask questions, open the sources, and reset a forgotten password. The audit log comes next.
 
 ![The home page, with a policy page lifted out of a stack of documents](docs/screenshots/home.png)
 
@@ -63,6 +63,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
 - Interactive 3D home page that shows how answers, sources and locked files work, made with CSS only
+- Password reset with a one-time link by email, which signs the person out everywhere
 - An invented demo company, created with one command
 - Chat page: ask, open the passage behind an answer, copy, give feedback and return to old conversations
 - Private conversations, with sources that disappear when access ends
@@ -122,7 +123,7 @@ bash infrastructure/scripts/check_env.sh
 ## Installation, configuration and running locally
 
 1. Copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` and `JWT_SECRET` to long random values. `python3.13 -c "import secrets; print(secrets.token_hex(32))"` prints one.
-2. Open Docker Desktop and start the database from the main folder:
+2. Open Docker Desktop and start the database and the test mailbox from the main folder:
 
 ```bash
 docker compose up -d --wait
@@ -151,7 +152,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. To fill the app with an invented company, run `python -m scripts.make_demo` in the backend folder. It prints the sign-in details. `npm run screenshots` takes the pictures above again. Check the code with `npm test`, `npm run lint` and `npm run build`.
+Open http://localhost:5173. To fill the app with an invented company, run `python -m scripts.make_demo` in the backend folder. It prints the sign-in details. Emails from the app appear at http://localhost:8025 and never leave your computer. `npm run screenshots` takes the pictures above again. Check the code with `npm test`, `npm run lint` and `npm run build`.
 
 ## Security, deployment and demo guide
 
@@ -159,7 +160,7 @@ Each guide is written in the phase that builds it: security in Phase 9, Docker i
 
 ## Known limitations
 
-Invitation links must be sent by hand, because the app does not send email. The Super Admin role has no features yet. Forgotten passwords cannot be reset, and repeated wrong passwords are not blocked yet. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Each question is answered on its own, without remembering earlier ones. The search and the answers were measured only on a small set of invented documents.
+Emails go to a test mailbox until a real mail server is set in `.env`. Invitation links must be sent by hand. The Super Admin role has no features yet. Repeated wrong passwords are not blocked yet. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Each question is answered on its own, without remembering earlier ones. The search and the answers were measured only on a small set of invented documents.
 
 ## Contributing
 

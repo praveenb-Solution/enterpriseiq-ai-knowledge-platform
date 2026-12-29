@@ -80,7 +80,7 @@ A person can belong to several organizations, with a different role in each.
 | Address | Purpose | Phase |
 | --- | --- | --- |
 | `/api/v1/health` | Is the API running? | 1 |
-| `/api/v1/auth` | Register, sign in, refresh, sign out | 3 |
+| `/api/v1/auth` | Register, sign in, refresh, sign out, reset the password | 3 and 9 |
 | `/api/v1/organizations` | Organizations and members | 4 |
 | `/api/v1/organizations/{id}/documents` | Upload, list, delete, process again | 5 |
 | `/api/v1/organizations/{id}/search` | Find passages by meaning | 6 |

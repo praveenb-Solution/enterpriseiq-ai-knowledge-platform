@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Phase 9: Security and audit logging (in progress)
+
+- Added password reset by email, with a local test mailbox
+
 ### Phase 8: Chat interface
 
 - Added private saved conversations with sources and feedback

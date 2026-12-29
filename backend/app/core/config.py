@@ -20,6 +20,15 @@ class Settings(BaseSettings):
     access_token_minutes: int = 15
     refresh_token_days: int = 7
     cookie_secure: bool = False
+    password_reset_minutes: int = 30
+
+    website_url: str = "http://localhost:5173"  # used in links inside emails
+    smtp_host: str = "127.0.0.1"
+    smtp_port: int = 1025
+    smtp_tls: bool = False
+    smtp_user: str = ""
+    smtp_password: str = ""
+    email_from: str = "EnterpriseIQ <no-reply@enterpriseiq.example>"
 
     storage_folder: Path = PROJECT_ROOT / "storage"
     max_upload_mb: int = 20
