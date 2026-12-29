@@ -1,15 +1,16 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
 from app.core.database import Database
 from app.rag.llm import ChatModel
 from app.schemas.answers import AnswerResponse, AskRequest
+from app.security.limits import count_question
 from app.security.roles import OrganizationMember
 from app.services.answers import answer_question
 
 router = APIRouter(prefix="/organizations/{organization_id}/ask", tags=["answers"])
 
 
-@router.post("")
+@router.post("", dependencies=[Depends(count_question)])
 def ask(
     data: AskRequest, membership: OrganizationMember, db: Database, model: ChatModel
 ) -> AnswerResponse:

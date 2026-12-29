@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from app.core.errors import Problem
 from app.models import Invitation, Membership, Organization, User
 from app.security.passwords import hash_password
+from app.services import audit
 
 VALID_FOR = timedelta(days=7)
 
@@ -20,10 +21,9 @@ def _hash(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
-def create(
-    db: Session, organization_id: uuid.UUID, email: str, role: str
-) -> tuple[Invitation, str]:
+def create(db: Session, admin: Membership, email: str, role: str) -> tuple[Invitation, str]:
     """Return the invitation and its secret. Inviting someone again replaces the old link."""
+    organization_id = admin.organization_id
     already_member = db.scalar(
         select(Membership)
         .join(User, User.id == Membership.user_id)
@@ -45,6 +45,7 @@ def create(
         expires_at=datetime.now(UTC) + VALID_FOR,
     )
     db.add(invitation)
+    audit.record(db, "invitation_created", admin.user_id, organization_id, email=email, role=role)
     db.commit()
     return invitation, token
 
@@ -64,6 +65,7 @@ def _join(db: Session, invitation: Invitation, user: User) -> None:
             organization_id=invitation.organization_id, user_id=user.id, role=invitation.role
         )
     )
+    audit.record(db, "member_joined", user.id, invitation.organization_id, role=invitation.role)
     db.delete(invitation)
     db.commit()
 
@@ -89,9 +91,16 @@ def accept_with_new_account(db: Session, token: str, full_name: str, password: s
     _join(db, invitation, user)
 
 
-def cancel(db: Session, organization_id: uuid.UUID, invitation_id: uuid.UUID) -> None:
+def cancel(db: Session, admin: Membership, invitation_id: uuid.UUID) -> None:
     invitation = db.get(Invitation, invitation_id)
-    if invitation is None or invitation.organization_id != organization_id:
+    if invitation is None or invitation.organization_id != admin.organization_id:
         raise Problem(404, "Invitation not found.")
+    audit.record(
+        db,
+        "invitation_cancelled",
+        admin.user_id,
+        admin.organization_id,
+        email=invitation.email,
+    )
     db.delete(invitation)
     db.commit()

@@ -14,6 +14,7 @@ from app.schemas.conversations import (
     MessageResponse,
     MessageSourceResponse,
 )
+from app.security.limits import count_question
 from app.security.roles import OrganizationMember
 from app.services import conversations
 
@@ -61,7 +62,7 @@ def list_conversations(membership: OrganizationMember, db: Database) -> list[Con
     return conversations.list_mine(db, membership)
 
 
-@router.post("", status_code=201)
+@router.post("", status_code=201, dependencies=[Depends(count_question)])
 def start(
     data: AskRequest, membership: OrganizationMember, db: Database, model: ChatModel
 ) -> ConversationResponse:
@@ -75,7 +76,7 @@ def open_conversation(
     return show(db, membership, conversation)
 
 
-@router.post("/{conversation_id}/messages", status_code=201)
+@router.post("/{conversation_id}/messages", status_code=201, dependencies=[Depends(count_question)])
 def ask_more(
     conversation_id: uuid.UUID,
     data: AskRequest,

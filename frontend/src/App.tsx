@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import { AuthProvider, useAuth } from "./hooks/useAuth";
 import OrganizationLayout from "./layouts/OrganizationLayout";
+import ActivityPage from "./pages/ActivityPage";
 import ChatPage from "./pages/ChatPage";
 import DocumentPage from "./pages/DocumentPage";
 import DocumentsPage from "./pages/DocumentsPage";
@@ -59,6 +60,7 @@ export default function App() {
               <Route path="documents" element={<DocumentsPage />} />
               <Route path="documents/:documentId" element={<DocumentPage />} />
               <Route path="people" element={<PeoplePage />} />
+              <Route path="activity" element={<ActivityPage />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

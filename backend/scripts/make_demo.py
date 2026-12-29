@@ -8,13 +8,13 @@ import json
 import secrets
 import sys
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import PROJECT_ROOT, settings
 from app.core.database import SessionLocal
 from app.ingestion.process import process_document
-from app.models import Document, Membership, Organization, User
+from app.models import AuditLog, Document, Membership, Organization, User
 from app.security.passwords import hash_password
 from app.services import documents
 
@@ -86,7 +86,8 @@ def make_demo(session_factory: sessionmaker, replace: bool = False) -> str:
 
 def _delete(db: Session, company: Organization) -> None:
     for document in db.scalars(select(Document).where(Document.organization_id == company.id)):
-        documents.remove(db, document)
+        documents.remove(db, document.uploaded_by, document)
+    db.execute(delete(AuditLog).where(AuditLog.organization_id == company.id))
     db.delete(company)
     db.commit()
 

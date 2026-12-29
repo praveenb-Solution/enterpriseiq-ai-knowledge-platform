@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 9 in progress. People can ask questions, open the sources, and reset a forgotten password. The audit log comes next.
+**Status:** Phase 9 in progress. Password guessing is limited, and admins can read who did what. Tests against prompt injection and the security guide come next.
 
 ![The home page, with a policy page lifted out of a stack of documents](docs/screenshots/home.png)
 
@@ -63,6 +63,8 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
 - Interactive 3D home page that shows how answers, sources and locked files work, made with CSS only
+- Activity page for admins: sign-ins, invitations, role changes, uploads, sharing, downloads and deletions
+- Limits on wrong passwords, reset emails, new accounts and questions
 - Password reset with a one-time link by email, which signs the person out everywhere
 - An invented demo company, created with one command
 - Chat page: ask, open the passage behind an answer, copy, give feedback and return to old conversations
@@ -160,7 +162,7 @@ Each guide is written in the phase that builds it: security in Phase 9, Docker i
 
 ## Known limitations
 
-Emails go to a test mailbox until a real mail server is set in `.env`. Invitation links must be sent by hand. The Super Admin role has no features yet. Repeated wrong passwords are not blocked yet. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Each question is answered on its own, without remembering earlier ones. The search and the answers were measured only on a small set of invented documents.
+Emails go to a test mailbox until a real mail server is set in `.env`. Invitation links must be sent by hand. The Super Admin role has no features yet. Audit records are never deleted. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Each question is answered on its own, without remembering earlier ones. The search and the answers were measured only on a small set of invented documents.
 
 ## Contributing
 

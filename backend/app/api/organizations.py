@@ -41,12 +41,12 @@ def list_members(admin: OrganizationAdmin, db: Database) -> list[MemberResponse]
 
 @router.patch("/members/{user_id}", status_code=204)
 def change_role(user_id: uuid.UUID, data: RoleChange, admin: OrganizationAdmin, db: Database):
-    members.change_role(db, admin.organization_id, user_id, data.role)
+    members.change_role(db, admin, user_id, data.role)
 
 
 @router.delete("/members/{user_id}", status_code=204)
 def remove_member(user_id: uuid.UUID, admin: OrganizationAdmin, db: Database):
-    members.remove(db, admin.organization_id, user_id)
+    members.remove(db, admin, user_id)
 
 
 @router.get("/invitations")
@@ -62,11 +62,11 @@ def list_invitations(admin: OrganizationAdmin, db: Database) -> list[InvitationR
 def invite(
     data: InvitationRequest, admin: OrganizationAdmin, db: Database
 ) -> NewInvitationResponse:
-    invitation, token = invitations.create(db, admin.organization_id, data.email, data.role)
+    invitation, token = invitations.create(db, admin, data.email, data.role)
     details = InvitationResponse.model_validate(invitation).model_dump()
     return NewInvitationResponse(**details, token=token)
 
 
 @router.delete("/invitations/{invitation_id}", status_code=204)
 def cancel_invitation(invitation_id: uuid.UUID, admin: OrganizationAdmin, db: Database):
-    invitations.cancel(db, admin.organization_id, invitation_id)
+    invitations.cancel(db, admin, invitation_id)

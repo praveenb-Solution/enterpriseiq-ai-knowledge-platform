@@ -61,10 +61,13 @@ def get_document(
 
 
 @router.get("/{document_id}/file")
-def download(document: ReadableDocument) -> FileResponse:
+def download(
+    document: ReadableDocument, membership: OrganizationMember, db: Database
+) -> FileResponse:
     path = storage.path_of(document.id)
     if not path.exists():
         raise Problem(404, "The file is missing.")
+    documents.record_download(db, membership.user_id, document)
     return FileResponse(
         path,
         media_type=document.content_type,
@@ -74,8 +77,10 @@ def download(document: ReadableDocument) -> FileResponse:
 
 
 @router.put("/{document_id}/access", status_code=204)
-def change_access(data: AccessChange, document: ManagedDocument, db: Database):
-    documents.change_access(db, document, data.visibility, data.reader_ids)
+def change_access(
+    data: AccessChange, admin: OrganizationAdmin, document: ManagedDocument, db: Database
+):
+    documents.change_access(db, admin, document, data.visibility, data.reader_ids)
 
 
 @router.post("/{document_id}/process", status_code=202)
@@ -92,5 +97,5 @@ def process_again(
 
 
 @router.delete("/{document_id}", status_code=204)
-def delete_document(document: ManagedDocument, db: Database):
-    documents.remove(db, document)
+def delete_document(admin: OrganizationAdmin, document: ManagedDocument, db: Database):
+    documents.remove(db, admin.user_id, document)

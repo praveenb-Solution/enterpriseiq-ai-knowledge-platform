@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, HTTPException, Response
+from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, HTTPException, Request, Response
 from fastapi.security import OAuth2PasswordRequestForm
 
 from app.core.config import settings
@@ -15,13 +15,20 @@ from app.schemas.auth import (
 )
 from app.security.current_user import CurrentUser
 from app.security.tokens import create_access_token
-from app.services import accounts, password_resets, sessions
+from app.services import accounts, limits, password_resets, sessions
 
 router = APIRouter(prefix="/auth", tags=["sign-in"])
 
 COOKIE_NAME = "eiq_refresh"
 COOKIE_PATH = "/api/v1/auth"
 RefreshCookie = Annotated[str | None, Cookie(alias=COOKIE_NAME, include_in_schema=False)]
+
+
+def get_client_address(request: Request) -> str:
+    return request.client.host if request.client else "unknown"
+
+
+ClientAddress = Annotated[str, Depends(get_client_address)]
 
 
 def set_refresh_cookie(response: Response, token: str) -> None:
@@ -47,7 +54,8 @@ def profile(db: Database, user: User) -> ProfileResponse:
 
 
 @router.post("/register", status_code=201)
-def register(data: RegisterRequest, db: Database) -> ProfileResponse:
+def register(data: RegisterRequest, db: Database, address: ClientAddress) -> ProfileResponse:
+    limits.count(db, (limits.REGISTER, address))
     try:
         user = accounts.register(db, data)
     except accounts.AlreadyExists:
@@ -57,12 +65,13 @@ def register(data: RegisterRequest, db: Database) -> ProfileResponse:
 
 @router.post("/login")
 def login(
-    form: Annotated[OAuth2PasswordRequestForm, Depends()], db: Database, response: Response
+    form: Annotated[OAuth2PasswordRequestForm, Depends()],
+    db: Database,
+    response: Response,
+    address: ClientAddress,
 ) -> TokenResponse:
     """Put the email address in the "username" field."""
-    user = accounts.authenticate(db, form.username, form.password)
-    if user is None:
-        raise HTTPException(401, "Wrong email or password.")
+    user = accounts.sign_in(db, form.username, form.password, address)
     set_refresh_cookie(response, sessions.start(db, user))
     return TokenResponse(access_token=create_access_token(user.id))
 
@@ -87,17 +96,26 @@ def logout(db: Database, response: Response, token: RefreshCookie = None) -> Non
 
 @router.post("/forgot-password", status_code=202)
 def forgot_password(
-    data: ForgotPasswordRequest, background: BackgroundTasks, session_factory: SessionFactory
+    data: ForgotPasswordRequest,
+    db: Database,
+    background: BackgroundTasks,
+    session_factory: SessionFactory,
+    address: ClientAddress,
 ) -> None:
     """Always gives the same reply, just as fast, so nobody learns who has an account."""
+    limits.count(db, (limits.FORGOT_PASSWORD, address))
     background.add_task(password_resets.send_link, session_factory, data.email)
 
 
 @router.post("/reset-password", status_code=204)
 def reset_password(
-    data: ResetPasswordRequest, db: Database, background: BackgroundTasks, response: Response
+    data: ResetPasswordRequest,
+    db: Database,
+    background: BackgroundTasks,
+    response: Response,
+    address: ClientAddress,
 ) -> None:
-    email = password_resets.use_link(db, data.token, data.password)
+    email = password_resets.use_link(db, data.token, data.password, address)
     background.add_task(password_resets.confirm, email)
     response.delete_cookie(COOKIE_NAME, path=COOKIE_PATH)
 

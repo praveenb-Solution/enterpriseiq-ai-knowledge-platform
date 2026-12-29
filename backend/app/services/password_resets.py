@@ -17,6 +17,7 @@ from app.core.config import settings
 from app.core.errors import Problem
 from app.models import PasswordReset, RefreshToken, User
 from app.security.passwords import hash_password
+from app.services import audit, limits
 
 log = logging.getLogger(__name__)
 
@@ -67,7 +68,7 @@ def send_link(session_factory: sessionmaker, email: str) -> None:
             db.commit()
 
 
-def use_link(db: Session, token: str, password: str) -> str:
+def use_link(db: Session, token: str, password: str, address: str) -> str:
     """Saves the new password and signs the person out everywhere. Returns their email."""
     row = db.scalar(
         select(PasswordReset).where(PasswordReset.token_hash == _hash(token)).with_for_update()
@@ -78,6 +79,10 @@ def use_link(db: Session, token: str, password: str) -> str:
     user.password_hash = hash_password(password)
     db.delete(row)
     db.execute(delete(RefreshToken).where(RefreshToken.user_id == user.id))
+    # Someone who guessed too often may sign in at once with the new password.
+    limits.clear(db, limits.SIGN_IN, f"{user.email} {address}")
+    limits.clear(db, limits.SIGN_IN_PERSON, user.email)
+    audit.record(db, "password_changed", user.id)
     db.commit()
     return user.email
 

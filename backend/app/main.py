@@ -6,6 +6,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.api import (
     answers,
+    audit,
     auth,
     conversations,
     documents,
@@ -49,5 +50,6 @@ for module in (
     answers,
     conversations,
     invitations,
+    audit,
 ):
     app.include_router(module.router, prefix="/api/v1")

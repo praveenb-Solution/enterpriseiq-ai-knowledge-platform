@@ -6,7 +6,15 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import Problem
-from app.models import Conversation, Document, DocumentPermission, Membership, Organization
+from app.models import (
+    Conversation,
+    Document,
+    DocumentPermission,
+    Membership,
+    Organization,
+    User,
+)
+from app.services import audit
 
 
 def _get_locked(db: Session, organization_id: uuid.UUID, user_id: uuid.UUID) -> Membership:
@@ -34,15 +42,21 @@ def _keep_one_admin(db: Session, membership: Membership) -> None:
         raise Problem(409, "An organization needs at least one admin.")
 
 
-def change_role(db: Session, organization_id: uuid.UUID, user_id: uuid.UUID, role: str) -> None:
-    membership = _get_locked(db, organization_id, user_id)
+def change_role(db: Session, admin: Membership, user_id: uuid.UUID, role: str) -> None:
+    membership = _get_locked(db, admin.organization_id, user_id)
     if role != "admin":
         _keep_one_admin(db, membership)
-    membership.role = role
+    if membership.role != role:
+        membership.role = role
+        person = db.get(User, user_id).full_name
+        audit.record(
+            db, "role_changed", admin.user_id, admin.organization_id, person=person, role=role
+        )
     db.commit()
 
 
-def remove(db: Session, organization_id: uuid.UUID, user_id: uuid.UUID) -> None:
+def remove(db: Session, admin: Membership, user_id: uuid.UUID) -> None:
+    organization_id = admin.organization_id
     membership = _get_locked(db, organization_id, user_id)
     _keep_one_admin(db, membership)
     # Otherwise, someone who is invited again later would get their old documents back.
@@ -57,5 +71,7 @@ def remove(db: Session, organization_id: uuid.UUID, user_id: uuid.UUID) -> None:
             Conversation.user_id == user_id, Conversation.organization_id == organization_id
         )
     )
+    person = db.get(User, user_id).full_name
+    audit.record(db, "member_removed", admin.user_id, organization_id, person=person)
     db.delete(membership)
     db.commit()

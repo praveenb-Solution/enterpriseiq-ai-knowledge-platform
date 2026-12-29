@@ -11,7 +11,8 @@ from app.core import storage
 from app.core.config import settings
 from app.core.errors import Problem
 from app.ingestion.extract import UnreadableDocument, detect_type
-from app.models import Document, DocumentPermission, Membership
+from app.models import Document, DocumentPermission, Membership, User
+from app.services import audit
 
 
 def clean_filename(name: str | None) -> str:
@@ -56,7 +57,8 @@ def upload(
     except IntegrityError:
         db.rollback()
         raise Problem(409, "This file was already uploaded.") from None
-    _set_access(db, document, visibility, reader_ids)
+    readers = _set_access(db, document, visibility, reader_ids)
+    _record(db, "document_uploaded", admin.user_id, document, readers=readers)
     storage.save(document.id, data)
     try:
         db.commit()
@@ -67,26 +69,47 @@ def upload(
 
 
 def change_access(
-    db: Session, document: Document, visibility: str, reader_ids: list[uuid.UUID]
+    db: Session,
+    admin: Membership,
+    document: Document,
+    visibility: str,
+    reader_ids: list[uuid.UUID],
 ) -> None:
-    _set_access(db, document, visibility, reader_ids)
+    readers = _set_access(db, document, visibility, reader_ids)
+    _record(db, "access_changed", admin.user_id, document, readers=readers)
     db.commit()
 
 
 def _set_access(
     db: Session, document: Document, visibility: str, reader_ids: list[uuid.UUID]
-) -> None:
+) -> list[str]:
+    """Returns the names of the people it is shared with."""
     wanted = set(reader_ids) if visibility == "restricted" else set()
-    members = db.scalars(
-        select(Membership.user_id).where(
-            Membership.organization_id == document.organization_id, Membership.user_id.in_(wanted)
-        )
+    names = db.scalars(
+        select(User.full_name)
+        .join(Membership, Membership.user_id == User.id)
+        .where(Membership.organization_id == document.organization_id, User.id.in_(wanted))
+        .order_by(User.full_name)
     ).all()
-    if wanted != set(members):
+    if len(names) != len(wanted):
         raise Problem(422, "You can share only with people in this organization.")
     document.visibility = visibility
     db.execute(delete(DocumentPermission).where(DocumentPermission.document_id == document.id))
     db.add_all(DocumentPermission(document_id=document.id, user_id=user_id) for user_id in wanted)
+    return list(names)
+
+
+def _record(
+    db: Session, action: str, user_id: uuid.UUID, document: Document, **details: object
+) -> None:
+    if "readers" in details:
+        details["visibility"] = document.visibility
+    audit.record(db, action, user_id, document.organization_id, file=document.filename, **details)
+
+
+def record_download(db: Session, user_id: uuid.UUID, document: Document) -> None:
+    _record(db, "document_downloaded", user_id, document)
+    db.commit()
 
 
 def request_processing(db: Session, document: Document) -> None:
@@ -101,8 +124,9 @@ def request_processing(db: Session, document: Document) -> None:
     db.refresh(document)
 
 
-def remove(db: Session, document: Document) -> None:
+def remove(db: Session, user_id: uuid.UUID, document: Document) -> None:
     document_id = document.id
+    _record(db, "document_deleted", user_id, document)
     db.delete(document)
     db.commit()
     storage.remove(document_id)
