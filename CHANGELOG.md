@@ -2,11 +2,12 @@
 
 ## Unreleased
 
-### Phase 8: Chat interface (in progress)
+### Phase 8: Chat interface
 
 - Added private saved conversations with sources and feedback
 - Added the chat page with source previews, copying, feedback and history
 - Redesigned every page with a 3D paper look, for light and dark mode and for phones
+- Added an invented demo company and a script that takes the README screenshots
 
 ### Phase 7: RAG with a local model
 

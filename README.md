@@ -1,10 +1,30 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 8 in progress. People can ask questions on the chat page, open the sources and return to old conversations. Screenshots come next.
+**Status:** Phase 8 of 13 is finished. People can ask questions, open the sources and return to old conversations. Security and audit logging come next.
+
+![The home page, with a policy page lifted out of a stack of documents](docs/screenshots/home.png)
 
 ## Overview
 
-EnterpriseIQ will let people ask questions about their organization's documents and get answers with sources, limited to the documents they may open. It is a personal portfolio project. All companies and documents in it are invented.
+EnterpriseIQ lets people ask questions about their organization's documents and get answers with sources, limited to the documents they may open. It is a personal portfolio project. All companies and documents in it are invented.
+
+## Same question, different permissions
+
+Victor works in the warehouse. Maya works in finance and may read the salary file. Both ask what the operations director earns.
+
+| Victor: not allowed to read the file | Maya: allowed to read the file |
+| --- | --- |
+| ![The app tells Victor there is not enough information](docs/screenshots/same-question-without-access.png) | ![The app answers Maya and names the source](docs/screenshots/same-question-with-access.png) |
+
+The permission check is part of the search, so the AI model never receives the file when Victor asks. The company, people and salaries are invented.
+
+Every answer opens the passage it came from:
+
+![An answer with its source passage open](docs/screenshots/answer-with-source.png)
+
+Admins choose who may read each document:
+
+![The Documents page](docs/screenshots/documents.png)
 
 ## Business problem
 
@@ -27,7 +47,7 @@ Employees lose time searching policies, PDFs and shared folders. General AI tool
 - [x] Phase 5: Document ingestion
 - [x] Phase 6: Embeddings and vector search
 - [x] Phase 7: RAG with a local model
-- [ ] Phase 8: Chat interface
+- [x] Phase 8: Chat interface
 - [ ] Phase 9: Security and audit logging
 - [ ] Phase 10: Admin dashboard
 - [ ] Phase 11: Testing and CI
@@ -43,6 +63,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
 - Interactive 3D home page that shows how answers, sources and locked files work, made with CSS only
+- An invented demo company, created with one command
 - Chat page: ask, open the passage behind an answer, copy, give feedback and return to old conversations
 - Private conversations, with sources that disappear when access ends
 - Answers from a local AI model, with sources checked by the program and a refusal when the passages hold no answer
@@ -130,11 +151,11 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. Check the code with `npm test`, `npm run lint` and `npm run build`.
+Open http://localhost:5173. To fill the app with an invented company, run `python -m scripts.make_demo` in the backend folder. It prints the sign-in details. `npm run screenshots` takes the pictures above again. Check the code with `npm test`, `npm run lint` and `npm run build`.
 
-## API, database, testing, security, screenshots and demo
+## Security, deployment and demo guide
 
-Each section is written in the phase that builds it: API in Phase 1, database in Phase 2, security from Phase 3, screenshots from Phase 8 and the demo in Phase 13.
+Each guide is written in the phase that builds it: security in Phase 9, Docker in Phase 12 and the demo in Phase 13.
 
 ## Known limitations
 
