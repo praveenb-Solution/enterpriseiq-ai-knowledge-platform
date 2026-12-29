@@ -42,6 +42,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - Automatic API documentation at `/api/docs`
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
+- Interactive 3D home page that shows how answers, sources and locked files work, made with CSS only
 - Chat page: ask, open the passage behind an answer, copy, give feedback and return to old conversations
 - Private conversations, with sources that disappear when access ends
 - Answers from a local AI model, with sources checked by the program and a refusal when the passages hold no answer

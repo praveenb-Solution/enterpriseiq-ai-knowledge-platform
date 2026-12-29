@@ -22,7 +22,7 @@ export function Field({ label, name, type = "text", hint, ...rest }: FieldProps)
         type={type}
         required
         aria-describedby={hint ? `${name}-hint` : undefined}
-        className="mt-1 w-full rounded-md border border-slate-400 bg-white px-3 py-2 focus:outline-2 focus:outline-offset-1 focus:outline-brand dark:border-slate-600 dark:bg-slate-900 dark:focus:outline-brand-light"
+        className="mt-1 w-full rounded-md border border-slate-400 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-900"
         {...rest}
       />
       {hint && (
@@ -60,8 +60,9 @@ export default function AccountForm({ title, button, onSubmit, children, footer 
   }
 
   return (
-    <main className="mx-auto max-w-sm px-6 py-16">
-      <Link to="/" className="font-semibold text-brand dark:text-brand-light">
+    <div className="grid min-h-screen place-items-center bg-pine px-5 py-12">
+    <main className="sheet w-full max-w-md px-8 py-9">
+      <Link to="/" className="wide font-bold text-brand dark:text-brand-light">
         EnterpriseIQ
       </Link>
       <h1 className="mt-6 text-3xl font-semibold tracking-tight">{title}</h1>
@@ -74,12 +75,13 @@ export default function AccountForm({ title, button, onSubmit, children, footer 
         )}
         <button
           disabled={busy}
-          className="w-full rounded-md bg-brand px-4 py-2.5 font-medium text-white hover:brightness-110 disabled:opacity-60"
+          className="key w-full rounded-md bg-highlight px-4 py-2.5 font-semibold text-pine [--side:#b3950a] disabled:opacity-60"
         >
           {busy ? "Please wait…" : button}
         </button>
       </form>
       <p className="mt-6 text-sm text-slate-600 dark:text-slate-400">{footer}</p>
     </main>
+    </div>
   );
 }

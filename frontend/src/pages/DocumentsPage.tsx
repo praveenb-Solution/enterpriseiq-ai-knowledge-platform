@@ -47,7 +47,7 @@ export default function DocumentsPage() {
           />
           {found.length === 0 && <p className="mt-6">No file name contains "{search.trim()}".</p>}
           {found.length > 0 && (
-            <div className="mt-4 overflow-x-auto">
+            <div className="sheet mt-6 mr-2 overflow-x-auto px-5 py-2">
               <table className="w-full text-left">
                 <thead className="text-sm text-slate-600 dark:text-slate-400">
                   <tr>
@@ -128,8 +128,8 @@ function UploadArea({ organizationId }: { organizationId: string }) {
         }}
         onDragLeave={() => setOver(false)}
         onDrop={drop}
-        className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-8 text-center focus-within:border-brand hover:border-brand ${
-          over ? "border-brand bg-brand/10" : "border-slate-400 dark:border-slate-600"
+        className={`flex cursor-pointer flex-col items-center justify-center tray p-10 text-center transition-colors focus-within:outline-3 focus-within:outline-highlight ${
+          over ? "bg-highlight/40" : "bg-slate-200 hover:bg-slate-300/70 dark:bg-slate-900 dark:hover:bg-slate-800"
         }`}
       >
         <Upload aria-hidden="true" className="mb-2 size-6" />

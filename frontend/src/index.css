@@ -1,6 +1,254 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
 
+/* The look: paper, folders and a highlighter on a deep green desk. */
 @theme {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
   --color-brand: #0b5f63;
-  --color-brand-light: #5fb9bc;
+  --color-brand-light: #6cc4c4;
+  --color-pine: #0a3d42;
+  --color-highlight: #ffdd3c;
+
+  /* Tailwind's gray, tinted green, so every page shares the same colors. */
+  --color-slate-50: #eef4f3;
+  --color-slate-100: #e2eceb;
+  --color-slate-200: #cfdddb;
+  --color-slate-300: #b0c4c2;
+  --color-slate-400: #7d9998;
+  --color-slate-500: #5f8082;
+  --color-slate-600: #41616a;
+  --color-slate-700: #2f5157;
+  --color-slate-800: #1a4a50;
+  --color-slate-900: #0e393f;
+  --color-slate-950: #082c31;
+}
+
+/* Small gray text needs to be lighter on a dark page. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-slate-400: #a3bdbb;
+  }
+}
+
+h1,
+h2,
+.wide {
+  font-stretch: 112%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-highlight);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-pine);
+}
+
+/* A sheet of paper lying on a few others. */
+@utility sheet {
+  --edge: var(--color-slate-300);
+  --face: #fff;
+  background: var(--face);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    3px 4px 0 -1px var(--face),
+    3px 4px 0 0 var(--edge),
+    6px 8px 0 -1px var(--face),
+    6px 8px 0 0 var(--edge),
+    10px 22px 30px -10px rgb(8 44 49 / 0.35);
+  @media (prefers-color-scheme: dark) {
+    --edge: var(--color-slate-700);
+    --face: var(--color-slate-900);
+  }
+}
+
+/* A place that is pressed into the desk, to drop things in. */
+@utility tray {
+  border-radius: 10px;
+  box-shadow:
+    inset 0 5px 10px rgb(8 44 49 / 0.22),
+    inset 0 0 0 1px rgb(8 44 49 / 0.14),
+    0 1px 0 rgb(255 255 255 / 0.6);
+  @media (prefers-color-scheme: dark) {
+    box-shadow:
+      inset 0 6px 12px rgb(0 0 0 / 0.45),
+      0 1px 0 rgb(255 255 255 / 0.09);
+  }
+}
+
+/* A key with a visible side. It goes down when it is pressed. */
+@utility key {
+  --side: color-mix(in srgb, currentColor 35%, transparent);
+  box-shadow: 0 4px 0 var(--side), 0 9px 12px -5px rgb(8 44 49 / 0.45);
+  transition: transform 80ms, box-shadow 80ms;
+  &:active:not(:disabled),
+  &[aria-pressed="true"] {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--side), 0 2px 3px rgb(8 44 49 / 0.3);
+  }
+}
+
+/* The passage behind an answer unfolds from its upper edge. */
+@utility unfold {
+  transform-origin: top;
+  animation: unfold 420ms cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+@keyframes unfold {
+  from {
+    transform: perspective(900px) rotateX(-80deg);
+    opacity: 0;
+  }
+}
+
+/* A folder that opens when it is pointed at. Used on the overview page. */
+.folder {
+  position: relative;
+  display: block;
+  height: 13rem;
+  perspective: 900px;
+}
+.folder > * {
+  position: absolute;
+  inset: 1.5rem 0 0;
+  border-radius: 8px;
+  transition: transform 380ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+.folder-back {
+  background: #084a4e;
+}
+.folder-back::before {
+  content: "";
+  position: absolute;
+  top: -1.1rem;
+  left: 0;
+  width: 45%;
+  height: 2rem;
+  border-radius: 8px 8px 0 0;
+  background: inherit;
+}
+.folder-paper {
+  background: repeating-linear-gradient(#fff 0 13px, #d5e2e0 13px 15px);
+  border: 12px solid #fff;
+  margin: 0 14px 30px;
+  box-shadow: 0 2px 8px rgb(8 44 49 / 0.35);
+}
+.folder-front {
+  top: 3.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.1rem;
+  color: #fff;
+  background: linear-gradient(#12777b, #0b5f63);
+  box-shadow: 0 14px 22px -10px rgb(8 44 49 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  transform-origin: bottom;
+}
+.folder:hover .folder-front,
+.folder:focus-visible .folder-front {
+  transform: rotateX(-26deg);
+}
+.folder:hover .folder-paper,
+.folder:focus-visible .folder-paper {
+  transform: translateY(-1.6rem);
+}
+
+/* The stack of documents on the home page. */
+.stage {
+  position: relative;
+  height: 620px;
+  perspective: 1700px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.stage:active {
+  cursor: grabbing;
+}
+.stack {
+  --turn: -38deg;
+  position: absolute;
+  top: 58%;
+  left: 60%;
+  transform-style: preserve-3d;
+  transform: rotateX(56deg) rotateZ(var(--turn));
+}
+.page {
+  --edge: #b9cdca;
+  position: absolute;
+  width: 320px;
+  height: 410px;
+  margin: -205px 0 0 -160px;
+  padding: 26px 28px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #fff;
+  color: #10282b;
+  font-size: 13px;
+  line-height: 1.5;
+  /* Stepped shadows give the page a thickness. */
+  box-shadow:
+    -1px 1px 0 var(--edge),
+    -2px 2px 0 var(--edge),
+    -3px 3px 0 var(--edge),
+    -4px 4px 0 var(--edge),
+    -5px 5px 0 var(--edge),
+    -26px 30px 34px rgb(2 24 27 / 0.45);
+  transform: translateZ(calc(var(--level) * 52px - 90px));
+  transition: transform 900ms cubic-bezier(0.25, 1, 0.35, 1.04);
+}
+/* Undoes the tilt of the stack, so the chosen page faces the reader. */
+.page[data-open="true"] {
+  transform: translateZ(230px) rotateZ(calc(-1 * var(--turn))) rotateX(-56deg) translate3d(-125px, 60px, 210px) scale(0.93);
+}
+.page h3 {
+  margin-bottom: 14px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.page p {
+  margin-bottom: 11px;
+}
+.page mark {
+  color: inherit;
+  padding: 1px 0;
+  background: linear-gradient(var(--color-highlight), var(--color-highlight)) no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 600ms 650ms;
+}
+.page[data-open="true"] mark {
+  background-size: 100% 100%;
+}
+.page[data-locked="true"] {
+  --edge: #35595e;
+  display: grid;
+  place-content: center start;
+  justify-items: center;
+  gap: 12px;
+  background: repeating-linear-gradient(-45deg, #55797d 0 14px, #4e7175 14px 28px);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 650;
+}
+/* The locked file can be pulled forward, but it never opens. */
+.page[data-refused="true"] {
+  transform: translateZ(calc(var(--level) * 52px - 90px)) translate(-225px, 45px);
+}
+@media (max-width: 1023px) {
+  .stage {
+    height: 660px;
+    zoom: 0.62;
+  }
+  .stack {
+    left: 58%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
 }

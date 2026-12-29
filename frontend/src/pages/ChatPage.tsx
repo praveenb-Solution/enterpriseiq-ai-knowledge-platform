@@ -182,7 +182,7 @@ function Chat({ organizationId, conversationId }: { organizationId: string; conv
 
 function Question({ text }: { text: string }) {
   return (
-    <p className="ml-auto w-fit max-w-[85%] rounded-lg bg-brand/10 px-4 py-2 break-words whitespace-pre-wrap dark:bg-brand-light/15">
+    <p className="ml-auto w-fit max-w-[85%] rounded-lg bg-brand px-4 py-2 break-words whitespace-pre-wrap text-white shadow-[0_8px_14px_-6px_rgb(8_44_49/0.5)]">
       {text}
     </p>
   );

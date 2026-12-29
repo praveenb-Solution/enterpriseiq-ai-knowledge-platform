@@ -6,6 +6,7 @@
 
 - Added private saved conversations with sources and feedback
 - Added the chat page with source previews, copying, feedback and history
+- Redesigned every page with a 3D paper look, for light and dark mode and for phones
 
 ### Phase 7: RAG with a local model
 

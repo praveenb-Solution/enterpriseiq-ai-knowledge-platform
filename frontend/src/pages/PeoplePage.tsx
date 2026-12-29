@@ -83,7 +83,7 @@ export default function PeoplePage() {
       <ErrorMessage error={members.error ?? waiting.error ?? change.error} />
       {members.isPending && <p className="mt-8">Loading…</p>}
       {members.data && (
-        <div className="mt-10 overflow-x-auto">
+        <div className="sheet mt-10 mr-2 overflow-x-auto px-5 py-2">
           <table className="w-full text-left">
             <thead className="text-sm text-slate-600 dark:text-slate-400">
               <tr>

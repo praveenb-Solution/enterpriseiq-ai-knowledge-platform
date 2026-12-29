@@ -35,7 +35,7 @@ export function Answer({ message, documentsAddress, onFeedback }: AnswerProps) {
 
   return (
     <div>
-      <p className="whitespace-pre-wrap">
+      <p className="text-lg whitespace-pre-wrap">
         {parts.map((part, index) => {
           const number = numberOf(part);
           if (!number || !isKnown(number)) return part;
@@ -44,7 +44,7 @@ export function Answer({ message, documentsAddress, onFeedback }: AnswerProps) {
               key={index}
               aria-label={`Show source ${number}`}
               onClick={() => toggle(number)}
-              className="rounded px-0.5 font-medium text-brand hover:underline dark:text-brand-light"
+              className="mx-0.5 rounded-sm bg-highlight px-1 text-sm font-semibold text-pine hover:brightness-95"
             >
               {part}
             </button>
@@ -79,7 +79,7 @@ export function Answer({ message, documentsAddress, onFeedback }: AnswerProps) {
         </ul>
       )}
       {shown && (
-        <figure className="mt-3 rounded-md border border-slate-300 p-4 text-sm dark:border-slate-700">
+        <figure className="sheet unfold mt-5 mr-2 mb-6 p-5 text-sm">
           <blockquote className="max-h-64 overflow-y-auto whitespace-pre-wrap">{shown.content}</blockquote>
           <figcaption className="mt-3">
             <Link to={`${documentsAddress}/${shown.document_id}`} className="underline">

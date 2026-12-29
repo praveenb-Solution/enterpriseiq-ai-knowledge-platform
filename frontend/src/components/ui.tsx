@@ -1,8 +1,8 @@
 import type { ButtonHTMLAttributes } from "react";
 
 const STYLES = {
-  primary: "bg-brand px-4 py-2 text-white hover:brightness-110",
-  secondary: "border border-slate-400 px-3 py-1.5 text-sm hover:border-brand dark:border-slate-600",
+  primary: "key bg-brand px-5 py-2 text-white [--side:#063d40] dark:bg-brand-light dark:text-slate-950 dark:[--side:#38898b]",
+  secondary: "key border border-slate-300 bg-white px-3 py-1.5 text-sm [--side:var(--color-slate-300)] hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:[--side:#051e22] dark:hover:bg-slate-700",
 };
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { look?: keyof typeof STYLES };
