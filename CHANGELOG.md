@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### Phase 9: Security and audit logging (in progress)
+### Phase 9: Security and audit logging
 
 - Added password reset by email, with a local test mailbox
 - Added limits on password guessing, reset emails, new accounts and questions

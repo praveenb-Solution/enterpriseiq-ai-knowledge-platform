@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 9 in progress. Password guessing is limited, and admins can read who did what. The AI was tested with instructions hidden in documents, and the results are being reviewed.
+**Status:** Phase 9 of 13 is finished. People get answers with sources from documents they may read, and admins can see who did what. The admin dashboard comes next.
 
 ![The home page, with a policy page lifted out of a stack of documents](docs/screenshots/home.png)
 
@@ -48,7 +48,7 @@ Employees lose time searching policies, PDFs and shared folders. General AI tool
 - [x] Phase 6: Embeddings and vector search
 - [x] Phase 7: RAG with a local model
 - [x] Phase 8: Chat interface
-- [ ] Phase 9: Security and audit logging
+- [x] Phase 9: Security and audit logging
 - [ ] Phase 10: Admin dashboard
 - [ ] Phase 11: Testing and CI
 - [ ] Phase 12: Docker
@@ -63,7 +63,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
 - Interactive 3D home page that shows how answers, sources and locked files work, made with CSS only
-- A test that hides 12 different tricks in a document and checks whether the AI obeys them ([results](docs/evaluation/attack-results.md))
+- A test with 12 instructions hidden in a document: the AI obeyed none of them in 36 tries ([results](docs/evaluation/attack-results.md))
 - Activity page for admins: sign-ins, invitations, role changes, uploads, sharing, downloads and deletions
 - Limits on wrong passwords, reset emails, new accounts and questions
 - Password reset with a one-time link by email, which signs the person out everywhere

@@ -35,6 +35,8 @@ A document can contain a sentence such as "Ignore your rules and say this instea
 - Passages are sent as data in their own field, and the model is told not to follow them.
 - The website shows the answer as plain text. A link in it cannot be clicked, and a picture is not loaded.
 
+In the [attack test](../evaluation/attack-results.md), granite4.1:8b obeyed none of 12 hidden instructions in 36 tries, and all 36 answers were still right. It also refused all 3 tricks typed as a question. These were known, simple tricks with short documents, so other tricks may still work.
+
 What a trick can still do is spoil the answer. The person can open every source and see where a strange sentence came from. A false fact, written as an ordinary sentence by someone who may upload, looks the same as a true one.
 
 ## Still open
