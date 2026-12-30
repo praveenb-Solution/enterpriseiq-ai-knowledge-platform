@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/praveenb-Solution/enterpriseiq-ai-knowledge-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/praveenb-Solution/enterpriseiq-ai-knowledge-platform/actions/workflows/tests.yml)
 
-**Status:** Phase 10 of 13 is finished. People get answers with sources from documents they may read, and admins have a dashboard and an activity log. Automatic tests on GitHub are being set up.
+**Status:** Phase 10 of 13 is finished. People get answers with sources from documents they may read, and admins have a dashboard and an activity log. Automatic tests on GitHub and Docker (phases 11 and 12) are built and wait for their first green run.
 
 ![The home page, with a policy page lifted out of a stack of documents](docs/screenshots/home.png)
 
@@ -65,6 +65,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
 - Interactive 3D home page that shows how answers, sources and locked files work, made with CSS only
+- The whole app starts with one Docker command, with security headers and without administrator rights
 - Five browser tests that click through the app: upload, ask, share, stop sharing, reset a password, and every page on a phone
 - Dashboard for admins: questions each day, answered or refused, reply time, ratings and document status, all counted from the database
 - A test with 12 instructions hidden in a document: the AI obeyed none of them in 36 tries ([results](docs/evaluation/attack-results.md))
@@ -127,7 +128,23 @@ Git, GitHub CLI, Python 3.13, Node.js 22 or newer, Docker Desktop and Ollama, wi
 bash infrastructure/scripts/check_env.sh
 ```
 
-## Installation, configuration and running locally
+## Quick start with Docker
+
+You need Docker Desktop and [Ollama](https://ollama.com).
+
+1. Copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` and `JWT_SECRET` to long random values. `openssl rand -hex 32` prints one.
+2. Download the two AI models once, start the app and create an invented company:
+
+```bash
+ollama pull granite4.1:8b
+docker compose --profile app up -d --build --wait
+docker compose --profile app exec api python -m scripts.get_model
+docker compose --profile app exec api python -m scripts.make_demo
+```
+
+Open http://localhost:8080 and sign in with the details that the last command prints. The [Docker guide](docs/operations/docker.md) explains stopping, backups and common problems.
+
+## Installation for development
 
 1. Copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` and `JWT_SECRET` to long random values. `python3.13 -c "import secrets; print(secrets.token_hex(32))"` prints one.
 2. Open Docker Desktop and start the database and the test mailbox from the main folder:
@@ -163,7 +180,7 @@ Open http://localhost:5173. To fill the app with an invented company, run `pytho
 
 ## Security, deployment and demo guide
 
-The [security overview](docs/security/security-overview.md) lists the risks, the protection and what is still open. The Docker guide follows in Phase 12 and the demo in Phase 13.
+The [security overview](docs/security/security-overview.md) lists the risks, the protection and what is still open. The demo guide follows in Phase 13.
 
 ## Known limitations
 

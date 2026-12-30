@@ -85,3 +85,22 @@ jobs:
           name: browser-report
           path: frontend/playwright-report
           retention-days: 7
+
+  docker:
+    name: Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      # These values protect nothing. The computer is deleted when the run ends.
+      - run: |
+          sed -e 's/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=only-for-this-test-run/' \
+              -e 's/^JWT_SECRET=$/JWT_SECRET=only-for-this-test-run-and-not-a-real-secret/' .env.example > .env
+      - run: docker compose --profile app up -d --build --wait --wait-timeout 300
+      - name: The website and the API answer
+        run: |
+          curl -sf http://localhost:8080/ | grep 'id="root"'
+          curl -sf http://localhost:8080/api/v1/health/ready
+          curl -sI http://localhost:8080/ | grep -i content-security-policy
+      - run: docker compose --profile app logs --tail 50
+        if: failure()

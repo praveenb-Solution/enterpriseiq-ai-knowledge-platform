@@ -1,0 +1,17 @@
+# Only these folders may go into an image. Secrets and documents of people can never slip in.
+*
+!backend/app
+!backend/migrations
+!backend/scripts
+!backend/alembic.ini
+!backend/requirements.txt
+!frontend/public
+!frontend/src
+!frontend/index.html
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!infrastructure/docker
+!sample_documents
+**/__pycache__

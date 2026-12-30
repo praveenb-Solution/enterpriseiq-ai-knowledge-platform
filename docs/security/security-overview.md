@@ -18,7 +18,7 @@ This page says what EnterpriseIQ protects, how, and what is still open. It descr
 | Access ends, but old conversations still show the text | Sources are checked again each time a conversation is opened | `test_conversations.py` |
 | A document tells the AI what to do | See the next section | `test_attacks.py`, [attack results](../evaluation/attack-results.md) |
 | The AI invents a source | The program refuses an answer that names a passage that does not exist | `test_answers.py` |
-| An answer contains harmful code | The website shows answers as plain text, never as HTML | `chat.test.tsx` |
+| An answer contains harmful code | The website shows answers as plain text, never as HTML. In Docker, the browser also runs only code from this website | `chat.test.tsx`, `nginx.conf` |
 | Someone guesses passwords | Argon2 hashes, at least 12 characters, and a wait after five wrong tries | `test_auth.py`, `test_limits.py` |
 | Someone finds out who has an account | Sign-in and password reset give the same reply for unknown emails | `test_auth.py`, `test_password_reset.py` |
 | A session or link is stolen | Access tokens last 15 minutes. Refresh tokens, invitations and reset links work once and are stored as hashes | `test_sessions.py`, `test_members.py`, `test_password_reset.py` |
@@ -47,7 +47,7 @@ What a trick can still do is spoil the answer. The person can open every source 
 - Uploaded files are not scanned for viruses and are not encrypted by the app.
 - An access token that was already given out keeps working for up to 15 minutes after a password reset.
 - Someone with direct access to the database or the storage folder can read everything and can change the audit log.
-- The app has only run on one computer. Before real use it needs https, `COOKIE_SECURE=true`, security headers, backups and a check of all packages for known problems.
+- The app has only run on one computer. Before real use it needs https, `COOKIE_SECURE=true` and regular backups. The weekly package check covers only the Python packages that this project names.
 
 ## Secrets
 
