@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 9 in progress. Password guessing is limited, and admins can read who did what. Tests against prompt injection and the security guide come next.
+**Status:** Phase 9 in progress. Password guessing is limited, and admins can read who did what. The AI was tested with instructions hidden in documents, and the results are being reviewed.
 
 ![The home page, with a policy page lifted out of a stack of documents](docs/screenshots/home.png)
 
@@ -63,6 +63,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
 - Interactive 3D home page that shows how answers, sources and locked files work, made with CSS only
+- A test that hides 12 different tricks in a document and checks whether the AI obeys them ([results](docs/evaluation/attack-results.md))
 - Activity page for admins: sign-ins, invitations, role changes, uploads, sharing, downloads and deletions
 - Limits on wrong passwords, reset emails, new accounts and questions
 - Password reset with a one-time link by email, which signs the person out everywhere
@@ -158,7 +159,7 @@ Open http://localhost:5173. To fill the app with an invented company, run `pytho
 
 ## Security, deployment and demo guide
 
-Each guide is written in the phase that builds it: security in Phase 9, Docker in Phase 12 and the demo in Phase 13.
+The [security overview](docs/security/security-overview.md) lists the risks, the protection and what is still open. The Docker guide follows in Phase 12 and the demo in Phase 13.
 
 ## Known limitations
 

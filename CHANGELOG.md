@@ -7,6 +7,7 @@
 - Added password reset by email, with a local test mailbox
 - Added limits on password guessing, reset emails, new accounts and questions
 - Added an audit log and an Activity page for admins
+- Added a test with instructions hidden in documents, and a security overview
 
 ### Phase 8: Chat interface
 
