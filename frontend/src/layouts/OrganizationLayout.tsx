@@ -1,4 +1,4 @@
-import { FileText, History, LayoutDashboard, MessageCircle, Users } from "lucide-react";
+import { ChartColumn, FileText, History, LayoutDashboard, MessageCircle, Users } from "lucide-react";
 import { useState } from "react";
 import { Navigate, NavLink, Outlet, useNavigate, useOutletContext, useParams } from "react-router";
 import { Button, ErrorMessage, inputStyle } from "../components/ui";
@@ -20,7 +20,11 @@ export default function OrganizationLayout() {
     { to: "documents", label: "Documents", Icon: FileText },
   ];
   if (current.role === "admin") {
-    links.push({ to: "people", label: "People", Icon: Users }, { to: "activity", label: "Activity", Icon: History });
+    links.push(
+      { to: "people", label: "People", Icon: Users },
+      { to: "dashboard", label: "Dashboard", Icon: ChartColumn },
+      { to: "activity", label: "Activity", Icon: History },
+    );
   }
 
   return (

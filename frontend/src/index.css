@@ -23,6 +23,18 @@
   --color-slate-950: #082c31;
 }
 
+/* Chart colors that color-blind people can tell apart, tested on white and on the dark sheet. */
+:root {
+  --chart-answered: #008a9c;
+  --chart-refused: #cb6a10;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chart-answered: #1aa7ad;
+    --chart-refused: #d07a28;
+  }
+}
+
 /* Small gray text needs to be lighter on a dark page. */
 @media (prefers-color-scheme: dark) {
   :root {

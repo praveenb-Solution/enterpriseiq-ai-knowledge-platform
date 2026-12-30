@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Phase 10: Admin dashboard
+
+- Added a dashboard with charts and totals for 7, 30 or 90 days
+
 ### Phase 9: Security and audit logging
 
 - Added password reset by email, with a local test mailbox

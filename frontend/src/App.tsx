@@ -1,5 +1,5 @@
 import { QueryClientProvider } from "@tanstack/react-query";
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import { AuthProvider, useAuth } from "./hooks/useAuth";
 import OrganizationLayout from "./layouts/OrganizationLayout";
@@ -16,6 +16,9 @@ import RegisterPage from "./pages/RegisterPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import SignInPage from "./pages/SignInPage";
 import { queryClient } from "./services/queryClient";
+
+// The charts are large, so only people who open the dashboard download them.
+const DashboardPage = lazy(() => import("./pages/DashboardPage"));
 
 // This only decides what to show. The API checks every request itself.
 function Only({ when, children }: { when: "signed-in" | "signed-out"; children: ReactNode }) {
@@ -61,6 +64,10 @@ export default function App() {
               <Route path="documents/:documentId" element={<DocumentPage />} />
               <Route path="people" element={<PeoplePage />} />
               <Route path="activity" element={<ActivityPage />} />
+              <Route
+                path="dashboard"
+                element={<Suspense fallback={<p>Loading…</p>}><DashboardPage /></Suspense>}
+              />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -1,6 +1,6 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 9 of 13 is finished. People get answers with sources from documents they may read, and admins can see who did what. The admin dashboard comes next.
+**Status:** Phase 10 of 13 is finished. People get answers with sources from documents they may read, and admins have a dashboard and an activity log. Automatic tests on GitHub come next.
 
 ![The home page, with a policy page lifted out of a stack of documents](docs/screenshots/home.png)
 
@@ -49,7 +49,7 @@ Employees lose time searching policies, PDFs and shared folders. General AI tool
 - [x] Phase 7: RAG with a local model
 - [x] Phase 8: Chat interface
 - [x] Phase 9: Security and audit logging
-- [ ] Phase 10: Admin dashboard
+- [x] Phase 10: Admin dashboard
 - [ ] Phase 11: Testing and CI
 - [ ] Phase 12: Docker
 - [ ] Phase 13: Demo and final documentation
@@ -63,6 +63,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
 - Interactive 3D home page that shows how answers, sources and locked files work, made with CSS only
+- Dashboard for admins: questions each day, answered or refused, reply time, ratings and document status, all counted from the database
 - A test with 12 instructions hidden in a document: the AI obeyed none of them in 36 tries ([results](docs/evaluation/attack-results.md))
 - Activity page for admins: sign-ins, invitations, role changes, uploads, sharing, downloads and deletions
 - Limits on wrong passwords, reset emails, new accounts and questions
@@ -92,7 +93,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 
 | Part | Technology |
 | --- | --- |
-| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, Recharts |
 | Backend | Python, FastAPI, SQLAlchemy, Alembic |
 | Database | PostgreSQL with pgvector |
 | AI | Ollama, Sentence Transformers |

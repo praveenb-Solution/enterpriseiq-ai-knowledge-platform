@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.api import (
+    analytics,
     answers,
     audit,
     auth,
@@ -51,5 +52,6 @@ for module in (
     conversations,
     invitations,
     audit,
+    analytics,
 ):
     app.include_router(module.router, prefix="/api/v1")
