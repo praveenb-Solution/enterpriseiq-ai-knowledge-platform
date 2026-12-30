@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Phase 11: Full testing and automatic checks (in progress)
+
+- Added browser tests, and GitHub runs all tests after each push
+- Added a weekly check for known problems in packages
+
 ### Phase 10: Admin dashboard
 
 - Added a dashboard with charts and totals for 7, 30 or 90 days

@@ -1,7 +1,7 @@
 // Takes the screenshots for the README with the demo company and your own Google Chrome.
 // The API, the website and Ollama must be running. Run: npm run screenshots
 import { mkdirSync, readFileSync } from "node:fs";
-import { chromium } from "playwright-core";
+import { chromium } from "@playwright/test";
 
 const SITE = "http://localhost:5173";
 const FOLDER = new URL("../../docs/screenshots/", import.meta.url).pathname;

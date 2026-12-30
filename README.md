@@ -1,6 +1,8 @@
 # EnterpriseIQ: Secure Enterprise AI Knowledge Platform
 
-**Status:** Phase 10 of 13 is finished. People get answers with sources from documents they may read, and admins have a dashboard and an activity log. Automatic tests on GitHub come next.
+[![Tests](https://github.com/praveenb-Solution/enterpriseiq-ai-knowledge-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/praveenb-Solution/enterpriseiq-ai-knowledge-platform/actions/workflows/tests.yml)
+
+**Status:** Phase 10 of 13 is finished. People get answers with sources from documents they may read, and admins have a dashboard and an activity log. Automatic tests on GitHub are being set up.
 
 ![The home page, with a policy page lifted out of a stack of documents](docs/screenshots/home.png)
 
@@ -63,6 +65,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
 - Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
 - Interactive 3D home page that shows how answers, sources and locked files work, made with CSS only
+- Five browser tests that click through the app: upload, ask, share, stop sharing, reset a password, and every page on a phone
 - Dashboard for admins: questions each day, answered or refused, reply time, ratings and document status, all counted from the database
 - A test with 12 instructions hidden in a document: the AI obeyed none of them in 36 tries ([results](docs/evaluation/attack-results.md))
 - Activity page for admins: sign-ins, invitations, role changes, uploads, sharing, downloads and deletions
@@ -156,7 +159,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. To fill the app with an invented company, run `python -m scripts.make_demo` in the backend folder. It prints the sign-in details. Emails from the app appear at http://localhost:8025 and never leave your computer. `npm run screenshots` takes the pictures above again. Check the code with `npm test`, `npm run lint` and `npm run build`.
+Open http://localhost:5173. To fill the app with an invented company, run `python -m scripts.make_demo` in the backend folder. It prints the sign-in details. Emails from the app appear at http://localhost:8025 and never leave your computer. `npm run screenshots` takes the pictures above again. Check the code with `npm test`, `npm run lint` and `npm run build`. `npm run test:browser` clicks through the app in Google Chrome. It needs only the database, and uses its own empty one.
 
 ## Security, deployment and demo guide
 

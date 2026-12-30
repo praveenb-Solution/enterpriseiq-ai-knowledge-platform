@@ -4,7 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError, StatementError
 
 from app.models import Document, DocumentChunk, DocumentPermission, Membership, Organization, User
-from tests.conftest import ALEMBIC
+from tests.database import ALEMBIC
 
 
 @pytest.fixture

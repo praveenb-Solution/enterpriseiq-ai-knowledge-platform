@@ -2,38 +2,21 @@
 
 import os
 import uuid
-from pathlib import Path
 
-import psycopg
 import pytest
-from alembic import command
-from alembic.config import Config
-from dotenv import dotenv_values
 
+from tests.database import environment, fresh_database
 from tests.helpers import PretendModel, pretend_embed, register, sign_in
 
-env = {**dotenv_values(Path(__file__).parents[2] / ".env"), **os.environ}
-TEST_DATABASE = env["POSTGRES_DB"].removesuffix("_test") + "_test"
+TEST_DATABASE = environment()["POSTGRES_DB"].removesuffix("_test") + "_test"
 os.environ["POSTGRES_DB"] = TEST_DATABASE
 
 from app.core.database import engine  # noqa: E402
 
-ALEMBIC = Config(Path(__file__).parents[1] / "alembic.ini")
-
 
 @pytest.fixture(scope="session", autouse=True)
 def test_database():
-    with psycopg.connect(
-        host=env.get("POSTGRES_HOST", "localhost"),
-        port=env.get("POSTGRES_PORT", "5433"),
-        user=env["POSTGRES_USER"],
-        password=env["POSTGRES_PASSWORD"],
-        dbname="postgres",
-        autocommit=True,
-    ) as connection:
-        connection.execute(f'DROP DATABASE IF EXISTS "{TEST_DATABASE}" WITH (FORCE)')
-        connection.execute(f'CREATE DATABASE "{TEST_DATABASE}"')
-    command.upgrade(ALEMBIC, "head")
+    fresh_database(TEST_DATABASE)
     yield
     engine.dispose()
 
