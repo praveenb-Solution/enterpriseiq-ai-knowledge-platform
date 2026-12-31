@@ -1,6 +1,6 @@
 # System architecture
 
-This is the design for the finished product. The README lists which parts exist today.
+How the parts work together. [How an answer is made](rag-pipeline.md) explains the AI steps in detail.
 
 ## The main parts
 
@@ -23,10 +23,10 @@ flowchart TD
     Q[Question] --> S[Check sign-in and organization]
     S --> V[Turn the question into a vector]
     V --> R[Search only passages this person may read]
-    R --> C{Enough evidence?}
+    R --> C{Any passages?}
     C -- No --> N[Say there is not enough information]
     C -- Yes --> L[Ask the local model, using only those passages]
-    L --> K{Do the citations match real passages?}
+    L --> K{Answer found, and every source exists?}
     K -- No --> N
     K -- Yes --> P[Show the answer and its sources]
 ```
@@ -71,7 +71,7 @@ A person can belong to several organizations, with a different role in each.
 
 | Role | Can do |
 | --- | --- |
-| Super Admin | Create and manage organizations. Cannot read their documents |
+| Super Admin | Nothing yet. Planned: manage organizations, without reading their documents |
 | Organization Admin | Manage people, documents and settings in one organization |
 | Member | Ask questions and use the documents they may read |
 

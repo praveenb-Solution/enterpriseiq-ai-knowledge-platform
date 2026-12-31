@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Phase 13: Demo and final documentation
+
+- Added a demo script, a case study and success criteria for a customer test
+- Added a description of how an answer is made, and a troubleshooting page
+
 ### Phase 12: Docker
 
 - Added Docker images for the website and the API, started with one command

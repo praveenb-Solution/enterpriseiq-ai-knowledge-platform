@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/praveenb-Solution/enterpriseiq-ai-knowledge-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/praveenb-Solution/enterpriseiq-ai-knowledge-platform/actions/workflows/tests.yml)
 
-**Status:** Phase 12 of 13 is finished. People get answers with sources from documents they may read, and admins have a dashboard and an activity log. GitHub runs every test after each push, and starts the whole app with Docker.
+**Status:** All 13 phases are finished. People get answers with sources from documents they may read, and admins have a dashboard and an activity log. GitHub runs every test after each push, and starts the whole app with Docker.
 
 ![The home page, with a policy page lifted out of a stack of documents](docs/screenshots/home.png)
 
@@ -32,7 +32,7 @@ Admins choose who may read each document:
 
 Employees lose time searching policies, PDFs and shared folders. General AI tools can guess an answer, or reveal a document to someone who should not see it.
 
-## Planned solution
+## Solution
 
 - Answers only from the organization's own documents, with citations
 - Permissions applied before any text reaches the AI model
@@ -54,7 +54,7 @@ Employees lose time searching policies, PDFs and shared folders. General AI tool
 - [x] Phase 10: Admin dashboard
 - [x] Phase 11: Testing and CI
 - [x] Phase 12: Docker
-- [ ] Phase 13: Demo and final documentation
+- [x] Phase 13: Demo and final documentation
 
 See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 
@@ -93,7 +93,7 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 - Role checks: admins can list members, members cannot, and outsiders see nothing
 - Landing page that shows whether the API is running, in light and dark themes
 
-## Technology stack (planned)
+## Technology stack
 
 | Part | Technology |
 | --- | --- |
@@ -106,8 +106,6 @@ See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
 
 ## Architecture
 
-This is the planned design. The website and API exist today.
-
 ```mermaid
 flowchart LR
     U[Person in a browser] --> W[React website]
@@ -118,7 +116,7 @@ flowchart LR
     A --> O[Ollama: local AI model]
 ```
 
-Read the [full architecture](docs/architecture/system-architecture.md) and the [reasons behind each decision](docs/decisions).
+Read [how an answer is made](docs/architecture/rag-pipeline.md), the [full architecture](docs/architecture/system-architecture.md) and the [reasons behind each decision](docs/decisions).
 
 ## System requirements
 
@@ -178,9 +176,13 @@ npm run dev
 
 Open http://localhost:5173. To fill the app with an invented company, run `python -m scripts.make_demo` in the backend folder. It prints the sign-in details. Emails from the app appear at http://localhost:8025 and never leave your computer. `npm run screenshots` takes the pictures above again. Check the code with `npm test`, `npm run lint` and `npm run build`. `npm run test:browser` clicks through the app in Google Chrome. It needs only the database, and uses its own empty one.
 
-## Security, deployment and demo guide
+## Guides
 
-The [security overview](docs/security/security-overview.md) lists the risks, the protection and what is still open. The demo guide follows in Phase 13.
+- [Case study](docs/demo/technical-case-study.md): the problem, the decisions, the results and what went wrong
+- [Demo script](docs/demo/customer-demo-script.md): 12 minutes, with the questions people ask
+- [Success criteria](docs/demo/poc-success-criteria.md): how a test with a real customer could be judged
+- [Security overview](docs/security/security-overview.md): the risks, the protection and what is still open
+- [Docker guide](docs/operations/docker.md) and [troubleshooting](docs/operations/troubleshooting.md)
 
 ## Known limitations
 
