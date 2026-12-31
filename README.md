@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/praveenb-Solution/enterpriseiq-ai-knowledge-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/praveenb-Solution/enterpriseiq-ai-knowledge-platform/actions/workflows/tests.yml)
 
-**Status:** Phase 10 of 13 is finished. People get answers with sources from documents they may read, and admins have a dashboard and an activity log. Automatic tests on GitHub and Docker (phases 11 and 12) are built and wait for their first green run.
+**Status:** Phase 12 of 13 is finished. People get answers with sources from documents they may read, and admins have a dashboard and an activity log. GitHub runs every test after each push, and starts the whole app with Docker.
 
 ![The home page, with a policy page lifted out of a stack of documents](docs/screenshots/home.png)
 
@@ -52,8 +52,8 @@ Employees lose time searching policies, PDFs and shared folders. General AI tool
 - [x] Phase 8: Chat interface
 - [x] Phase 9: Security and audit logging
 - [x] Phase 10: Admin dashboard
-- [ ] Phase 11: Testing and CI
-- [ ] Phase 12: Docker
+- [x] Phase 11: Testing and CI
+- [x] Phase 12: Docker
 - [ ] Phase 13: Demo and final documentation
 
 See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.

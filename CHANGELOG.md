@@ -2,12 +2,12 @@
 
 ## Unreleased
 
-### Phase 12: Docker (in progress)
+### Phase 12: Docker
 
 - Added Docker images for the website and the API, started with one command
 - Added security headers, a Docker guide with backups, and a Docker check on GitHub
 
-### Phase 11: Full testing and automatic checks (in progress)
+### Phase 11: Full testing and automatic checks
 
 - Added browser tests, and GitHub runs all tests after each push
 - Added a weekly check for known problems in packages
