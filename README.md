@@ -1,137 +1,107 @@
-# EnterpriseIQ: Secure Enterprise AI Knowledge Platform
+# EnterpriseIQ
+
+**Ask your company's documents a question. Get an answer you can check, and only from files you're allowed to read.**
 
 [![Tests](https://github.com/praveenb-Solution/enterpriseiq-ai-knowledge-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/praveenb-Solution/enterpriseiq-ai-knowledge-platform/actions/workflows/tests.yml)
 
-**Status:** All 13 phases are finished. People get answers with sources from documents they may read, and admins have a dashboard and an activity log. GitHub runs every test after each push, and starts the whole app with Docker.
-
 ![The home page, with a policy page lifted out of a stack of documents](docs/screenshots/home.png)
 
-## Overview
+## Why I built this
 
-EnterpriseIQ lets people ask questions about their organization's documents and get answers with sources, limited to the documents they may open. It is a personal portfolio project. All companies and documents in it are invented.
+Think about the last time you needed a simple answer at work. How many vacation days carry over? What's the hotel limit in New York? The answer is in a PDF somewhere, and finding it takes longer than it should.
 
-## Same question, different permissions
+An AI chatbot sounds like the fix, but it creates two new problems. It can make up an answer that sounds right. And if it has read every file in the company, it can tell someone what their director earns.
 
-Victor works in the warehouse. Maya works in finance and may read the salary file. Both ask what the operations director earns.
+I wanted to see if I could build an assistant that avoids both. EnterpriseIQ is the result. It's a personal project, and every company, person and document in it is invented.
 
-| Victor: not allowed to read the file | Maya: allowed to read the file |
+## See it in one example
+
+Victor works in the warehouse. Maya works in finance and is allowed to read the salary file. They both ask the same question: *what does the operations director earn?*
+
+| Victor can't read the file | Maya can |
 | --- | --- |
 | ![The app tells Victor there is not enough information](docs/screenshots/same-question-without-access.png) | ![The app answers Maya and names the source](docs/screenshots/same-question-with-access.png) |
 
-The permission check is part of the search, so the AI model never receives the file when Victor asks. The company, people and salaries are invented.
+The app doesn't find the salary and then hide it from Victor. It never looks in that file for him, so the AI has nothing to give away.
 
-Every answer opens the passage it came from:
+Every answer also shows where it came from. Click the number, and the original passage opens:
 
 ![An answer with its source passage open](docs/screenshots/answer-with-source.png)
 
-Admins choose who may read each document:
+## How it works
 
-![The Documents page](docs/screenshots/documents.png)
+1. **An admin uploads documents** and chooses who may read each one. PDF, Word and text files work.
+2. **The app cuts each document into short passages** and stores what each one is about.
+3. **Someone asks a question.** The app looks for the five closest passages, but only in files that person may read.
+4. **An AI model writes the answer** using only those passages, and must say which one each sentence came from.
+5. **The app checks the sources.** If the AI names a passage that doesn't exist, the answer is thrown away.
+6. **If the answer isn't there, the app says so** instead of guessing.
 
-## Business problem
-
-Employees lose time searching policies, PDFs and shared folders. General AI tools can guess an answer, or reveal a document to someone who should not see it.
-
-## Solution
-
-- Answers only from the organization's own documents, with citations
-- Permissions applied before any text reaches the AI model
-- A clear "not enough information" reply when the documents have no answer
-- Runs on one computer with free, open-source software
-
-## Progress
-
-- [x] Phase 0: Environment and repository
-- [x] Phase 1: Architecture and foundation
-- [x] Phase 2: Database and data models
-- [x] Phase 3: Authentication and authorization
-- [x] Phase 4: Multi-tenant organizations
-- [x] Phase 5: Document ingestion
-- [x] Phase 6: Embeddings and vector search
-- [x] Phase 7: RAG with a local model
-- [x] Phase 8: Chat interface
-- [x] Phase 9: Security and audit logging
-- [x] Phase 10: Admin dashboard
-- [x] Phase 11: Testing and CI
-- [x] Phase 12: Docker
-- [x] Phase 13: Demo and final documentation
-
-See [docs/roadmap.md](docs/roadmap.md) for what finishes each phase.
-
-## Features implemented
-
-- REST API with a health check at `/api/v1/health`
-- Automatic API documentation at `/api/docs`
-- PostgreSQL with pgvector in Docker, and a readiness check at `/api/v1/health/ready`
-- Tables for organizations, users, documents, vectors, conversations and audit logs, with migrations
-- Interactive 3D home page that shows how answers, sources and locked files work, made with CSS only
-- The whole app starts with one Docker command, with security headers and without administrator rights
-- Five browser tests that click through the app: upload, ask, share, stop sharing, reset a password, and every page on a phone
-- Dashboard for admins: questions each day, answered or refused, reply time, ratings and document status, all counted from the database
-- A test with 12 instructions hidden in a document: the AI obeyed none of them in 36 tries ([results](docs/evaluation/attack-results.md))
-- Activity page for admins: sign-ins, invitations, role changes, uploads, sharing, downloads and deletions
-- Limits on wrong passwords, reset emails, new accounts and questions
-- Password reset with a one-time link by email, which signs the person out everywhere
-- An invented demo company, created with one command
-- Chat page: ask, open the passage behind an answer, copy, give feedback and return to old conversations
-- Private conversations, with sources that disappear when access ends
-- Answers from a local AI model, with sources checked by the program and a refusal when the passages hold no answer
-- An answer quality test: 31 of 37 questions answered correctly, and all 8 questions without an answer refused ([results](docs/evaluation/answer-results.md))
-- A search quality test with nine invented documents: for 34 of 37 questions, the right passage was in the top three ([results](docs/evaluation/retrieval-results.md))
-- Search by meaning through the API, limited to the documents each person may read
-- A vector for each passage, made on this computer by a local model
-- Documents page: drag and drop upload, live processing status, search by file name and sharing
-- Document details with download, processing again and delete
-- Document permissions: admins only, chosen people, or the whole organization
-- Text extraction from PDF, DOCX and TXT, with page numbers and clear errors for damaged, locked or empty files
-- People page: invitations by one-time link, role changes and removing people
-- Switching between organizations, with a different role in each
-- Tests that check every organization endpoint against people from another organization
-- Registration and sign-in pages
-- Registration and sign-in through the API, with Argon2 password hashes and 15-minute access tokens
-- Sessions that last up to 7 days, with refresh tokens that work once and sign-out
-- Role checks: admins can list members, members cannot, and outsiders see nothing
-- Landing page that shows whether the API is running, in light and dark themes
-
-## Technology stack
-
-| Part | Technology |
-| --- | --- |
-| Frontend | React, TypeScript, Vite, Tailwind CSS, Recharts |
-| Backend | Python, FastAPI, SQLAlchemy, Alembic |
-| Database | PostgreSQL with pgvector |
-| AI | Ollama, Sentence Transformers |
-| Tests | Pytest, Vitest, Playwright |
-| Delivery | Docker, GitHub Actions |
-
-## Architecture
+Both AI models run on your own computer. No document is sent to an AI company, and there's no bill.
 
 ```mermaid
 flowchart LR
-    U[Person in a browser] --> W[React website]
-    W --> A[FastAPI application]
-    A --> D[(PostgreSQL with pgvector)]
+    U[You, in a browser] --> W[Website: React]
+    W --> A[API: FastAPI]
+    A --> D[(PostgreSQL + pgvector)]
     A --> F[Uploaded files]
-    A --> E[Sentence Transformers: text to vectors]
-    A --> O[Ollama: local AI model]
+    A --> E[Search model]
+    A --> O[Ollama: writes the answer]
 ```
 
-Read [how an answer is made](docs/architecture/rag-pipeline.md), the [full architecture](docs/architecture/system-architecture.md) and the [reasons behind each decision](docs/decisions).
+Want the details? Read [how an answer is made](docs/architecture/rag-pipeline.md).
 
-## System requirements
+## Does it work?
 
-Git, GitHub CLI, Python 3.13, Node.js 22 or newer, Docker Desktop and Ollama, with about 7 GB free for the AI model. To check your computer:
+I wrote 45 questions about nine invented documents and measured it:
+
+| What I tested | Result |
+| --- | --- |
+| Correct answers, with the right source | 31 of 37 |
+| Questions with no answer in the documents, correctly refused | 8 of 8 |
+| Tricks hidden inside a document that the AI obeyed | 0 of 36 |
+| Typical time to write an answer, on a MacBook Air | 5.2 seconds |
+
+It isn't perfect. Of the six it missed, five were refused although the answer was there, and one was wrong. For a tool like this, I'd rather have it say "I don't know" too often than guess.
+
+This is a small test with short documents, so real ones will give different numbers. You can read [every answer](docs/evaluation/answer-results.md), including the bad ones.
+
+## What you can do with it
+
+**As anyone in the company**
+- Ask questions and open the source behind each answer
+- Return to old conversations, which nobody else can read, not even an admin
+- Rate answers with a thumbs up or down
+
+**As an admin**
+- Upload documents and share them with everyone, a few people, or only admins
+- Invite people and change their roles
+- See how the app is used on a dashboard, without seeing what people asked
+- Check who shared, downloaded or deleted what
+
+![The Documents page](docs/screenshots/documents.png)
+
+Behind the scenes there are also password resets, limits on password guessing, and strict separation between organizations. The [security overview](docs/security/security-overview.md) covers the protection and what's still open.
+
+## Try it yourself
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), [Ollama](https://ollama.com) and about 7 GB of free space for the AI model.
+
+**1. Get the code**
 
 ```bash
-bash infrastructure/scripts/check_env.sh
+git clone https://github.com/praveenb-Solution/enterpriseiq-ai-knowledge-platform.git
+cd enterpriseiq-ai-knowledge-platform
+cp .env.example .env
 ```
 
-## Quick start with Docker
+**2. Set two secrets.** Open `.env` and fill in `POSTGRES_PASSWORD` and `JWT_SECRET`. Run this twice to get a random value for each:
 
-You need Docker Desktop and [Ollama](https://ollama.com).
+```bash
+openssl rand -hex 32
+```
 
-1. Copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` and `JWT_SECRET` to long random values. `openssl rand -hex 32` prints one.
-2. Download the two AI models once, start the app and create an invented company:
+**3. Start it**
 
 ```bash
 ollama pull granite4.1:8b
@@ -140,18 +110,51 @@ docker compose --profile app exec api python -m scripts.get_model
 docker compose --profile app exec api python -m scripts.make_demo
 ```
 
-Open http://localhost:8080 and sign in with the details that the last command prints. The [Docker guide](docs/operations/docker.md) explains stopping, backups and common problems.
+The last command creates the invented company and prints the sign-in details. Open http://localhost:8080, sign in as Victor and ask about the director's salary. Then try it as Maya.
 
-## Installation for development
+Something not working? See [troubleshooting](docs/operations/troubleshooting.md) or the [Docker guide](docs/operations/docker.md).
 
-1. Copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` and `JWT_SECRET` to long random values. `python3.13 -c "import secrets; print(secrets.token_hex(32))"` prints one.
-2. Open Docker Desktop and start the database and the test mailbox from the main folder:
+## What it's built with
+
+| Part | Tools |
+| --- | --- |
+| Website | React, TypeScript, Vite, Tailwind CSS, Recharts |
+| API | Python, FastAPI, SQLAlchemy, Alembic |
+| Database | PostgreSQL with pgvector |
+| AI | Ollama with granite4.1:8b, Sentence Transformers |
+| Tests | Pytest, Vitest, Playwright |
+| Running it | Docker, GitHub Actions |
+
+I didn't use an AI framework such as LangChain. Each step is its own short file, which makes it easier to follow, test and explain. The reasons behind this and other choices are in [15 short decision notes](docs/decisions).
+
+## What it can't do yet
+
+- Read scanned pages
+- Sign people in with a company account (SSO)
+- Remember the previous question in a conversation
+- Connect to SharePoint, Google Drive or other systems
+- Scan uploads for viruses
+
+It has only run on one computer, and I haven't tested it with many people at once. It also works best in English.
+
+## Read more
+
+- [Case study](docs/demo/technical-case-study.md): the decisions, the results and what didn't go as expected
+- [Demo script](docs/demo/customer-demo-script.md): how I'd show this to a customer in 12 minutes
+- [Success criteria](docs/demo/poc-success-criteria.md): how a company could decide if it's worth using
+- [Architecture](docs/architecture/system-architecture.md): how the parts fit together
+- [Roadmap](docs/roadmap.md): the 13 phases it was built in, all finished
+
+<details>
+<summary><b>For developers: run it without Docker for the app</b></summary>
+
+You need Python 3.13, Node.js 22 or newer, Docker Desktop and Ollama. `bash infrastructure/scripts/check_env.sh` checks your computer. Create `.env` as described above, then start the database and the test mailbox:
 
 ```bash
 docker compose up -d --wait
 ```
 
-3. Start the API:
+Start the API:
 
 ```bash
 cd backend
@@ -164,9 +167,7 @@ ollama pull granite4.1:8b
 uvicorn app.main:app --reload
 ```
 
-Open http://localhost:8000/api/docs. `alembic upgrade head` creates or updates the tables. `scripts.get_model` downloads the search model once, from Hugging Face into `models_cache`. `ollama pull` downloads the model that writes answers, and `python -m scripts.check_model` tests it. After changing the search model or passage size, run `python -m scripts.reindex`. Run the tests with `python -m pytest`, which uses a separate test database, and check the code with `ruff check .`.
-
-In a second terminal, start the website:
+Start the website in a second terminal:
 
 ```bash
 cd frontend
@@ -174,24 +175,23 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. To fill the app with an invented company, run `python -m scripts.make_demo` in the backend folder. It prints the sign-in details. Emails from the app appear at http://localhost:8025 and never leave your computer. `npm run screenshots` takes the pictures above again. Check the code with `npm test`, `npm run lint` and `npm run build`. `npm run test:browser` clicks through the app in Google Chrome. It needs only the database, and uses its own empty one.
+| Address | What it is |
+| --- | --- |
+| http://localhost:5173 | The website |
+| http://localhost:8000/api/docs | The API documentation |
+| http://localhost:8025 | The test mailbox. Emails never leave your computer |
 
-## Guides
+| To do this | Run this |
+| --- | --- |
+| Create the invented company | `python -m scripts.make_demo` in `backend` |
+| Test the API | `python -m pytest` and `ruff check .` in `backend` |
+| Test the website | `npm test`, `npm run lint` and `npm run build` in `frontend` |
+| Click through the app in Chrome | `npm run test:browser` in `frontend` |
+| Measure the answers again | `python -m evaluation.answers` in `backend` |
+| Update documents after changing the search model | `python -m scripts.reindex` in `backend` |
 
-- [Case study](docs/demo/technical-case-study.md): the problem, the decisions, the results and what went wrong
-- [Demo script](docs/demo/customer-demo-script.md): 12 minutes, with the questions people ask
-- [Success criteria](docs/demo/poc-success-criteria.md): how a test with a real customer could be judged
-- [Security overview](docs/security/security-overview.md): the risks, the protection and what is still open
-- [Docker guide](docs/operations/docker.md) and [troubleshooting](docs/operations/troubleshooting.md)
-
-## Known limitations
-
-Emails go to a test mailbox until a real mail server is set in `.env`. Invitation links must be sent by hand. The Super Admin role has no features yet. Audit records are never deleted. Uploaded files are not scanned for viruses, and scanned pages are not supported. Processing runs inside the API program, so only one copy of it can run at a time. The search model works best in English. Each question is answered on its own, without remembering earlier ones. The search and the answers were measured only on a small set of invented documents.
-
-## Contributing
-
-This is a personal project. Issues and suggestions are welcome.
+</details>
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Questions and suggestions are welcome: open an issue.
